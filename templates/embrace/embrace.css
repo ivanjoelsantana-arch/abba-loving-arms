@@ -59,6 +59,38 @@ nav.away{transform:translateY(-110%)}
 .nl a{padding:8px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--out)}
 .nl a:hover{background-size:100% 2px}
 .loading nav{opacity:0;pointer-events:none}
+.nr{display:flex;align-items:center;gap:22px}
+.burger{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 4px;border:0;background:none;color:var(--purple);font:500 17px/1 var(--sans);cursor:pointer}
+.bars{position:relative;display:block;width:26px;height:18px;flex:none}
+.bars i{position:absolute;left:0;top:8px;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .5s var(--out),opacity .3s}
+.bars i:first-child{transform:translateY(-8px)}
+.bars i:last-child{transform:translateY(8px)}
+.burger:not(.x):hover .bars i:first-child{transform:translateY(-6px)}
+.burger:not(.x):hover .bars i:last-child{transform:translateY(6px)}
+html:not(.js) .burger{display:none}
+
+/* ---------- slide-out menu ---------- */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--mist);overflow:hidden}
+.menu::backdrop{background:oklch(.1835 .068 301 / .5);opacity:0;transition:opacity .42s}
+.menu.on::backdrop{opacity:1}
+.menu-p{position:absolute;inset:0 0 0 auto;width:min(480px,100%);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:16px clamp(24px,4vw,48px) max(28px,env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 100% 0%,oklch(.36 .13 304),transparent 75%),var(--night);box-shadow:inset 1px 0 0 oklch(.83 .09 84 / .35);transform:translateX(102%);transition:transform .42s cubic-bezier(.5,0,.75,0)}
+.menu.on .menu-p{transform:none;transition:transform .7s var(--out)}
+.menu-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(14px,3.4vh,34px)}
+.menu-t .mark{width:46px;height:48px}
+.menu .burger{color:var(--mist)}
+.menu.on .x .bars i:first-child{transform:rotate(45deg)}
+.menu.on .x .bars i:nth-child(2){opacity:0}
+.menu.on .x .bars i:last-child{transform:rotate(-45deg)}
+.menu li{border-bottom:1px solid var(--hair-n);opacity:0;transform:translateX(34px)}
+.menu.on li{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--out);transition-delay:calc(.1s + var(--i)*40ms)}
+.menu li a{display:block;padding:clamp(9px,1.55vh,15px) 0;font:400 clamp(24px,3.3vh,29px)/1.2 var(--disp);transition:color .3s,transform .5s var(--out)}
+.menu li a:hover{color:var(--gold-lt);transform:translateX(8px)}
+.menu li a[aria-current]{color:var(--gold-lt);font-style:italic}
+.menu-b{margin-top:auto;padding-top:clamp(20px,4vh,40px)}
+.menu-b .btn{width:100%}
+.menu-b p{margin-top:16px;text-align:center;color:var(--lav);font-size:18px;line-height:1.5}
+.menu-b .tel{color:var(--gold-lt);font-weight:500;white-space:nowrap}
+.menu-b span{display:block;font-size:17px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:270vh;background:var(--mist)}
@@ -411,6 +443,7 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .stick{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;box-shadow:0 10px 34px oklch(.185 .068 303 / .38);transform:translateY(160%);transition:transform .6s var(--out)}
   .stick.show{transform:none}
 }
+@media(max-width:600px){nav .btn-sm{display:none}}  /* the opening's own button and the Call Esther bar cover this on phones */
 @media(max-width:480px){.brand span{font-size:20px}.brand .mark{width:38px;height:40px}nav{gap:10px;padding-block:14px}.btn-sm{padding:0 17px;font-size:16px;min-height:44px}}
 
 @media(prefers-reduced-motion:reduce){

@@ -27,6 +27,10 @@ export default {
   },
 
   nav: [['Esther', '#esther'], ['Visits', '#visits'], ['How it starts', '#start'], ['Questions', '#questions']],
+  // the slide-out menu. "What families say" joins by itself once the testimonials are real (words.placeholder: false)
+  menu: [['Why most help doesn\'t help', '#others'], ['Esther\'s story', '#esther'], ['What a visit looks like', '#visits'],
+    ['How it starts', '#start'], ['What families say', '#families'], ['Your questions answered', '#questions'],
+    ['A checklist to take with you', '#checklist'], ['Where to find us', '#map']],
   cta: 'Talk to Esther',
   ctaCall: 'Call Esther',           // the bar at the bottom on phones; dials the number above
 

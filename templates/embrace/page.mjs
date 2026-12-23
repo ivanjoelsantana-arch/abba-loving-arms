@@ -60,8 +60,18 @@ export const page = (raw) => {
 <nav id="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="${attr(s.wm)}, back to top">${mark()}<span>${s.wm}</span></a>
   <div class="nl">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</div>
-  <a class="btn btn-sm" href="#contact" data-magnetic>${s.cta}</a>
+  <div class="nr"><a class="btn btn-sm" href="#contact" data-magnetic>${s.cta}</a>
+  <button class="burger" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button></div>
 </nav>
+
+<!-- MENU: slides in from the right; sits outside the nav so the nav can hide without taking it along -->
+<dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="menu-p">
+    <div class="menu-t">${mark('light')}<button class="burger x" id="menuX" type="button" autofocus><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
+    <ul>${s.menu.filter(([, h]) => h !== '#families' || !s.words.placeholder).map(([t, h], i) => `<li style="--i:${i}"><a href="${h}">${t}</a></li>`).join('')}</ul>
+    <div class="menu-b"><a class="btn" href="#contact">${s.cta}</a>${tel ? `<p>Or call <a class="tel" href="${tel}">${c.phone}</a><span>${c.hours}</span></p>` : ''}</div>
+  </div>
+</dialog>
 
 <main id="main">
 
@@ -92,7 +102,7 @@ export const page = (raw) => {
 </div></section>
 
 <!-- WHY MOST HELP DOESN'T HELP -->
-<section class="others">
+<section class="others" id="others">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-pearl.webp" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
   <header class="sec-h"><h2 data-lines>${s.others.h}</h2><p data-reveal>${s.others.p}</p></header>
@@ -143,7 +153,7 @@ export const page = (raw) => {
 </div></section>
 
 <!-- TESTIMONIALS (placeholders until site.config.mjs says otherwise) -->
-<section class="words">
+<section class="words" id="families">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
   <h2 data-lines>${s.words.h}</h2>

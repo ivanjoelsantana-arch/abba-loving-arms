@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/embrace.webp">
 <link rel="stylesheet" href="_shared/premium2.css?v=0e876e1f">
-<link rel="stylesheet" href="_shared/embrace.css?v=745dda77">
+<link rel="stylesheet" href="_shared/embrace.css?v=80d1bea8">
 <style>:root{--disp:'Sorts Mill Goudy',Georgia,serif;--sans:'Jost','Century Gothic',sans-serif}</style>
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Abba Loving Arms","description":"When you can’t be there, Esther is. One-on-one companionship for your mom or dad in Brampton, at home or in their care residence. The same warm face every visit.","founder":{"@type":"Person","name":"Esther Delgado"},"areaServed":"Brampton, Ontario","address":{"@type":"PostalAddress","streetAddress":"Marshall Dr","addressLocality":"Brampton","addressRegion":"ON","postalCode":"L6V 3C8","addressCountry":"CA"},"telephone":"(365) 356-2527","url":"https://abba-loving-arms.vercel.app"}</script>
@@ -27,8 +27,18 @@
 <nav id="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="Abba Loving Arms, back to top"><svg class="mark " viewBox="-258 -208 516 536" aria-hidden="true"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/></svg><span>Abba Loving Arms</span></a>
   <div class="nl"><a href="#esther">Esther</a><a href="#visits">Visits</a><a href="#start">How it starts</a><a href="#questions">Questions</a></div>
-  <a class="btn btn-sm" href="#contact" data-magnetic>Talk to Esther</a>
+  <div class="nr"><a class="btn btn-sm" href="#contact" data-magnetic>Talk to Esther</a>
+  <button class="burger" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button></div>
 </nav>
+
+<!-- MENU: slides in from the right; sits outside the nav so the nav can hide without taking it along -->
+<dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="menu-p">
+    <div class="menu-t"><svg class="mark light" viewBox="-258 -208 516 536" aria-hidden="true"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/></svg><button class="burger x" id="menuX" type="button" autofocus><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
+    <ul><li style="--i:0"><a href="#others">Why most help doesn’t help</a></li><li style="--i:1"><a href="#esther">Esther’s story</a></li><li style="--i:2"><a href="#visits">What a visit looks like</a></li><li style="--i:3"><a href="#start">How it starts</a></li><li style="--i:4"><a href="#questions">Your questions answered</a></li><li style="--i:5"><a href="#checklist">A checklist to take with you</a></li><li style="--i:6"><a href="#map">Where to find us</a></li></ul>
+    <div class="menu-b"><a class="btn" href="#contact">Talk to Esther</a><p>Or call <a class="tel" href="tel:+13653562527">(365) 356-2527</a><span>8:00 AM to 6:00 PM</span></p></div>
+  </div>
+</dialog>
 
 <main id="main">
 
@@ -59,7 +69,7 @@
 </div></section>
 
 <!-- WHY MOST HELP DOESN'T HELP -->
-<section class="others">
+<section class="others" id="others">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-pearl.webp?v=78943b6e" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
   <header class="sec-h"><h2 data-lines>Why most help <s>doesn’t help</s></h2><p data-reveal>You may have tried one of these already.</p></header>
@@ -115,7 +125,7 @@
 </div></section>
 
 <!-- TESTIMONIALS (placeholders until site.config.mjs says otherwise) -->
-<section class="words">
+<section class="words" id="families">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp?v=efe79213" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
   <h2 data-lines>What families say</h2>
@@ -197,5 +207,5 @@
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
 <script src="_shared/premium2.js?v=538662a0"></script>
-<script src="_shared/embrace.js?v=64a0b64b"></script>
+<script src="_shared/embrace.js?v=4693a065"></script>
 </body></html>

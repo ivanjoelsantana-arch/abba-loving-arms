@@ -264,9 +264,33 @@
     const c=contact.getBoundingClientRect(); stick.classList.toggle('show',y>hero.offsetHeight*.75&&c.top>innerHeight*.7);
   }
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  /* menu: a real dialog, so Escape, screen readers and keyboard focus all behave.
+     Its listener runs first (capture) and frees the page; the link code below then does the scrolling. */
+  const menu=$('#menu'), menuBtn=$('#menuBtn'), menuLinks=$$('li a',menu); let menuT=0;
+  const freeScroll=()=>{root.style.overflow='';root.style.paddingRight='';if(lenis&&done)lenis.start();menuBtn.setAttribute('aria-expanded','false');};
+  function openMenu(){
+    if(menu.open)return;
+    const past=el=>el.getBoundingClientRect().top<innerHeight*.45, last=menuLinks[menuLinks.length-1]; let here=null;
+    menuLinks.forEach(a=>{a.removeAttribute('aria-current');if(past($(a.getAttribute('href'))))here=a;});
+    if(here&&(here===last||!past(contact)))here.setAttribute('aria-current','true');
+    root.style.paddingRight=innerWidth-root.clientWidth+'px'; root.style.overflow='hidden'; if(lenis)lenis.stop();
+    menu.showModal(); menu.getBoundingClientRect(); menu.classList.add('on'); menuBtn.setAttribute('aria-expanded','true');
+  }
+  function closeMenu(then){
+    if(!menu.open||menuT)return; menu.classList.remove('on'); freeScroll();
+    menuT=setTimeout(()=>{menuT=0;menu.close();if(then)then();else menuBtn.focus({preventScroll:true});},reduce?0:420);
+  }
+  menuBtn.addEventListener('click',openMenu); $('#menuX').addEventListener('click',()=>closeMenu());
+  menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu();});
+  menu.addEventListener('close',()=>{menu.classList.remove('on');freeScroll();});
+  menu.addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a){if(!e.target.closest('.menu-p'))closeMenu();return;}
+    const h=a.getAttribute('href'), t=h[0]==='#'?$(h):null; closeMenu(()=>{if(t)t.focus({preventScroll:true});});
+  },true);
+
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
     const id=a.getAttribute('href'), t=id==='#top'?0:$(id); if(t===null)return; e.preventDefault();
-    if(lenis)lenis.scrollTo(t,{offset:t?(t.getBoundingClientRect().top<0?-84:-20):0,duration:1.5}); else t?t.scrollIntoView():scrollTo(0,0);
+    if(lenis)lenis.scrollTo(t,{offset:t&&t.getBoundingClientRect().top<0?1-nav.offsetHeight:0,duration:1.5}); else t?t.scrollIntoView():scrollTo(0,0);
     if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true});}
     history.replaceState(null,'',id==='#top'?location.pathname:id);
   }));
