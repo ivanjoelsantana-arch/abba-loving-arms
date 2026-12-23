@@ -278,9 +278,9 @@
   const form=$('#ask'), msg=$('.msg',form);
   form.addEventListener('submit',e=>{
     e.preventDefault(); let bad=null;
-    ['name','phone'].forEach(n=>{const f=form.elements[n],ok=n==='phone'?f.value.replace(/\D/g,'').length>=10:f.value.trim();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f;});
-    if(bad){msg.textContent=bad.name==='phone'?'Please add a phone number with the area code, so Esther can call you back.':'Please add your name, so Esther knows who she’s calling.';bad.focus();return;}
-    const v=n=>form.elements[n].value.trim(), body=`Hi Esther, my name is ${v('name')}. Please call me at ${v('phone')}. This is about: ${v('who')}.${v('note')?' '+v('note'):''}`;
+    ['name','phone','email'].forEach(n=>{const f=form.elements[n],ok=n==='phone'?f.value.replace(/\D/g,'').length>=10:n==='email'?/^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()):!!f.value.trim();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f;});
+    if(bad){msg.textContent={name:'Please add your name, so Esther knows who she’s calling.',phone:'Please add a phone number with the area code, so Esther can call you back.',email:'That email doesn’t look quite right. Please check it, or leave it blank.'}[bad.name];bad.focus();return;}
+    const v=n=>form.elements[n].value.trim(), body=`Hi Esther, my name is ${v('name')}. Please call me at ${v('phone')}.${v('email')?` My email is ${v('email')}.`:''} This is about: ${v('who')}.${v('note')?' '+v('note'):''}`;
     const {wa,mail}=form.dataset;
     if(wa){open(`https://wa.me/${wa}?text=${encodeURIComponent(body)}`,'_blank','noopener');msg.textContent='WhatsApp is open with your message ready. Press send and Esther will call you back.';}
     else if(mail){location.href=`mailto:${mail}?subject=${encodeURIComponent('Please call me')}&body=${encodeURIComponent(body)}`;msg.textContent='Your email is open with the message ready. Press send and Esther will call you back.';}

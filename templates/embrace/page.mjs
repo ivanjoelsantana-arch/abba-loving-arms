@@ -184,6 +184,7 @@ export const page = (raw) => {
   <form id="ask" class="ask" data-wa="${c.whatsapp.replace(/\D/g, '')}" data-mail="${attr(c.email)}" data-tel="${attr(c.phone)}" novalidate>
     <div class="f"><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
     <div class="f"><label for="fp">Your phone number</label><input id="fp" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+    <div class="f"><label for="fe">Your email <em>Optional</em></label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div>
     <fieldset class="f"><legend>Who would Esther be visiting?</legend><div class="pick">${['My mom', 'My dad', 'Both', 'Someone else'].map((o, i) => `<label><input type="radio" name="who" value="${o}"${i ? '' : ' checked'}><span>${o}</span></label>`).join('')}</div></fieldset>
     <div class="f"><label for="fm">What should she know first? <em>Optional</em></label><textarea id="fm" name="note" rows="3"></textarea></div>
     <button class="btn" type="submit">${s.close.btn}</button>
