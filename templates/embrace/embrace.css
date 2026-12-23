@@ -68,6 +68,7 @@ nav.away{transform:translateY(-110%)}
 .burger:not(.x):hover .bars i:first-child{transform:translateY(-6px)}
 .burger:not(.x):hover .bars i:last-child{transform:translateY(6px)}
 html:not(.js) .burger{display:none}
+@media(min-width:1081px){#menuBtn{display:none}}  /* desktop has the links in the bar; they hide at 1080px, where this takes over */
 
 /* ---------- slide-out menu ---------- */
 .menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--mist);overflow:hidden}
