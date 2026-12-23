@@ -10,7 +10,7 @@ const GRADE = 'eq=saturation=0.9:contrast=1.04:gamma=1.01,colorbalance=rs=0.02:b
 
 export const PHOTOS = {
   embrace:   { file: 'PHOTO-2026-12-23-10-41-31 4.jpg', crop: [0, 0, 1600, 1200], w: 1600 },
-  esther:    { file: 'PHOTO-2026-07-10-08-21-50.jpg',   crop: [0, 133, 1067, 1067], w: 1067 },
+  magdalena:    { file: 'PHOTO-2026-07-10-08-21-50.jpg',   crop: [0, 133, 1067, 1067], w: 1067 },
   company:   { file: 'PHOTO-2026-12-23-10-41-31 5.jpg', crop: [213, 231, 1190, 969], w: 1190 },
   party:     { file: 'PHOTO-2026-09-11-09-19-28.jpg',   crop: [0, 53, 1200, 1422], w: 1200 },
   outing:    { file: 'PHOTO-2026-09-11-09-17-28.jpg',   crop: [0, 180, 1200, 1400], w: 1200 },

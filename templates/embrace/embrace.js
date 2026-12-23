@@ -335,13 +335,13 @@
   form.addEventListener('submit',e=>{
     e.preventDefault(); let bad=null;
     ['name','phone','email'].forEach(n=>{const f=form.elements[n],ok=n==='phone'?f.value.replace(/\D/g,'').length>=10:n==='email'?/^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()):!!f.value.trim();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f;});
-    if(bad){msg.textContent={name:'Please add your name, so Esther knows who she’s calling.',phone:'Please add a phone number with the area code, so Esther can call you back.',email:'That email doesn’t look quite right. Please check it, or leave it blank.'}[bad.name];bad.focus();return;}
-    const v=n=>form.elements[n].value.trim(), body=`Hi Esther, my name is ${v('name')}. Please call me at ${v('phone')}.${v('email')?` My email is ${v('email')}.`:''} This is about: ${v('who')}.${v('note')?' '+v('note'):''}`;
+    if(bad){msg.textContent={name:'Please add your name, so Magdalena knows who she’s calling.',phone:'Please add a phone number with the area code, so Magdalena can call you back.',email:'That email doesn’t look quite right. Please check it, or leave it blank.'}[bad.name];bad.focus();return;}
+    const v=n=>form.elements[n].value.trim(), body=`Hi Magdalena, my name is ${v('name')}. Please call me at ${v('phone')}.${v('email')?` My email is ${v('email')}.`:''} This is about: ${v('who')}.${v('note')?' '+v('note'):''}`;
     const {wa,mail}=form.dataset;
-    if(wa){open(`https://wa.me/${wa}?text=${encodeURIComponent(body)}`,'_blank','noopener');msg.textContent='WhatsApp is open with your message ready. Press send and Esther will call you back.';}
-    else if(mail){location.href=`mailto:${mail}?subject=${encodeURIComponent('Please call me')}&body=${encodeURIComponent(body)}`;msg.textContent='Your email is open with the message ready. Press send and Esther will call you back.';}
-    else if(form.dataset.tel)msg.textContent=`This form isn’t switched on yet, so nothing was sent. Please call Esther at ${form.dataset.tel}.`;
-    else msg.textContent='Preview only: nothing was sent. Add Esther’s WhatsApp number or email in site.config.mjs to switch this form on.';
+    if(wa){open(`https://wa.me/${wa}?text=${encodeURIComponent(body)}`,'_blank','noopener');msg.textContent='WhatsApp is open with your message ready. Press send and Magdalena will call you back.';}
+    else if(mail){location.href=`mailto:${mail}?subject=${encodeURIComponent('Please call me')}&body=${encodeURIComponent(body)}`;msg.textContent='Your email is open with the message ready. Press send and Magdalena will call you back.';}
+    else if(form.dataset.tel)msg.textContent=`This form isn’t switched on yet, so nothing was sent. Please call Magdalena at ${form.dataset.tel}.`;
+    else msg.textContent='Preview only: nothing was sent. Add Magdalena’s WhatsApp number or email in site.config.mjs to switch this form on.';
   });
 
   /* ================= map: our marker steps aside once someone starts using the map ================= */

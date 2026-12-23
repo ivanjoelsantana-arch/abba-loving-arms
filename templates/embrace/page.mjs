@@ -24,7 +24,7 @@ export const page = (raw) => {
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` : '';
   const ld = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: s.wm, description: s.meta.desc,
-    founder: { '@type': 'Person', name: 'Esther Delgado' }, areaServed: 'Brampton, Ontario',
+    founder: { '@type': 'Person', name: 'Magdalena Delgado' }, areaServed: ['Mississauga, Ontario', 'Georgetown, Ontario'],
     address: { '@type': 'PostalAddress', streetAddress: 'Marshall Dr', addressLocality: 'Brampton', addressRegion: 'ON', postalCode: 'L6V 3C8', addressCountry: 'CA' },
     ...(c.phone && { telephone: c.phone }), ...(c.email && { email: c.email }), ...(s.siteUrl && { url: s.siteUrl }),
   };
@@ -112,11 +112,11 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <dl class="fails">${s.others.rows.map(([t, d]) => `<div data-reveal><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
 </div></section>
 
-<!-- ESTHER -->
-<section class="story" id="esther">
+<!-- MAGDALENA -->
+<section class="story" id="magdalena">
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap story-g">
-  <figure class="arch" data-reveal><div class="plx"><img src="assets/esther.webp" alt="${attr(s.story.alt)}" width="1067" height="1067" loading="lazy"></div></figure>
+  <figure class="arch" data-reveal><div class="plx"><img src="assets/magdalena.webp" alt="${attr(s.story.alt)}" width="1067" height="1067" loading="lazy"></div></figure>
   <div class="story-t">
     <h2 data-lines>${s.story.h}</h2>
     ${s.story.p.map(p => `<p data-reveal>${p}</p>`).join('')}
@@ -169,7 +169,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 <section class="faq" id="questions">
   <div class="bg" aria-hidden="true"><div class="hold"><img class="silk" src="assets/bg-silk-pearl.webp" alt="" loading="lazy" decoding="async"></div></div>
   <div class="wrap faq-g">
-  <header class="faq-h"><h2 data-lines>${s.faq.h}</h2><p data-reveal>${s.faq.p}</p><a class="link" href="#contact" data-reveal>Ask Esther something else</a></header>
+  <header class="faq-h"><h2 data-lines>${s.faq.h}</h2><p data-reveal>${s.faq.p}</p><a class="link" href="#contact" data-reveal>Ask Magdalena something else</a></header>
   <div class="faq-l">${s.faq.groups.map(([g, qs]) => `<section class="fg"><h3>${g}</h3>${qs.map(([q, a]) => { qn++; const open = qn === 1; return `<div class="qa${open ? ' open' : ''}"><h4><button type="button" id="q${qn}" aria-expanded="${open}" aria-controls="a${qn}"><span>${q}</span><i aria-hidden="true"></i></button></h4><div class="ans" id="a${qn}" role="region" aria-labelledby="q${qn}"><div><p>${a}</p></div></div></div>`; }).join('')}</section>`).join('')}</div>
 </div></section>
 
@@ -200,7 +200,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
     <div class="f"><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
     <div class="f"><label for="fp">Your phone number</label><input id="fp" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
     <div class="f"><label for="fe">Your email <em>Optional</em></label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div>
-    <fieldset class="f"><legend>Who would Esther be visiting?</legend><div class="pick">${['My mom', 'My dad', 'Both', 'Someone else'].map((o, i) => `<label><input type="radio" name="who" value="${o}"${i ? '' : ' checked'}><span>${o}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="f"><legend>Who would Magdalena be visiting?</legend><div class="pick">${['My mom', 'My dad', 'Both', 'Someone else'].map((o, i) => `<label><input type="radio" name="who" value="${o}"${i ? '' : ' checked'}><span>${o}</span></label>`).join('')}</div></fieldset>
     <div class="f"><label for="fm">What should she know first? <em>Optional</em></label><textarea id="fm" name="note" rows="3"></textarea></div>
     <button class="btn" type="submit">${s.close.btn}</button>
     <p class="msg" role="status" aria-live="polite">${wa ? 'WhatsApp opens with your message written. You just press send.' : ''}</p>
@@ -230,7 +230,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="${attr(s.wm)}, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
   <p class="foot-line">${s.tagline}</p>
   <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#checklist">Checklist</a><a href="#contact">Contact</a></div>
-  <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. Brampton, Ontario.</p>
+  <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. Mississauga and Georgetown, Ontario.</p>
 </div></footer>
 
 <a class="stick btn" id="stick" href="${tel || '#contact'}">${tel ? s.ctaCall : s.cta}</a>
