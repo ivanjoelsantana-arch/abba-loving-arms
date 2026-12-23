@@ -107,11 +107,12 @@ html:not(.js) .burger{display:none}
 @supports(height:100lvh){:root{--bars:calc(max(100lvh,var(--full)) - 100svh)}}
 .hero-pin{position:sticky;top:0;height:100vh;height:max(100lvh,var(--full));overflow:hidden}  /* lvh = the tallest the screen gets, so nothing shows underneath */
 .hero.deep{--hb:var(--night)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0}  /* cover = the picture can never be stretched, even for a moment */
 .hero-fallback{display:none}
 html:not(.js) .hero{height:auto}
 html:not(.js) .hero canvas{display:none}
 html:not(.js) .hero-fallback{display:block;position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover}
+.plain [data-reveal]{opacity:1;transform:none}  /* simple version, shown if the scripts can't be downloaded */
 html.loading{overflow:hidden;background:var(--night)}
 .loading .hero{--hb:var(--night)}
 .loading.lit-up .hero{--hb:var(--mist)}
@@ -409,7 +410,7 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
 
 .stick,.only-m{display:none}
 
-@media(min-width:901px){.track{width:max-content}}
+@media(min-width:901px){.track{width:max-content}.still .visits-pin,html:not(.js) .visits-pin{height:auto;padding:var(--sec) 0}.still .track,html:not(.js) .track{width:auto;overflow-x:auto}}
 
 /* ---------- smaller screens ---------- */
 @media(max-width:1080px){.nl{display:none}}
@@ -421,6 +422,16 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .eye{font-size:17px}.lede{font-size:18px;line-height:1.45;margin:0 auto}
   .acts{justify-content:center;margin-top:20px;gap:8px 26px}
   .load-words{bottom:calc(15vh + var(--bars))}
+  /* short screens and large text: the script picks the first step that leaves the heart enough room */
+  .hero.snug .hero-copy{bottom:calc(18px + var(--bars))}
+  .hero.snug .eye{font-size:15px;line-height:1.35}
+  .hero.snug h1{font-size:clamp(33px,10.4vw,60px);margin:4px 0 8px}
+  .hero.snug .lede{font-size:16px;line-height:1.38}
+  .hero.snug .acts{flex-wrap:nowrap;margin-top:14px;gap:clamp(12px,4vw,22px)}
+  .hero.snug .btn{min-height:48px;padding:0 clamp(14px,5vw,24px);font-size:16px}
+  .hero.snug .link{font-size:clamp(14px,4.1vw,16px);white-space:nowrap}
+  .hero[data-snug="2"] .lede,.hero[data-snug="3"] .lede,.hero[data-snug="3"] .eye{display:none}
+  html:not(.js) .hero-fallback{width:100%;height:calc(100% - var(--bars) - 400px)}
   .stat{grid-template-columns:1fr}
   .only-d{display:none}.only-m{display:inline}
   .band-g{padding:0}.hands{border-radius:0;aspect-ratio:1/.95}.band-t{padding:0 var(--pad)}
@@ -457,6 +468,20 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .stick{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;box-shadow:0 10px 34px oklch(.185 .068 303 / .38);transform:translateY(160%);opacity:0;visibility:hidden;transition:transform .6s var(--out),opacity .3s,visibility .3s}  /* faded too: phones show what sits behind their bottom bar */
   .stick.show{transform:none;opacity:1;visibility:visible}
 }
+@media(max-height:500px) and (orientation:landscape){  /* phone turned sideways: words left, heart right */
+  .hero-copy{left:clamp(20px,5vw,80px);right:auto;width:50vw;top:64px;bottom:calc(12px + var(--bars));transform:none;text-align:left;display:flex;flex-direction:column;justify-content:center}
+  .eye{font-size:15px;line-height:1.35}
+  .hero h1{font-size:clamp(28px,min(5vw,12vh),46px);margin:4px 0 8px}
+  .lede{font-size:15px;line-height:1.38;margin:0}
+  .hero .acts{flex-wrap:nowrap;justify-content:flex-start;margin-top:12px;gap:20px}
+  .hero .btn{min-height:44px;padding:0 20px;font-size:16px}
+  .hero .link{font-size:15px;white-space:nowrap}
+  .hero-cap{bottom:calc(20px + var(--bars))}.hero-cap h2{font-size:clamp(30px,6vw,52px);margin-top:2px}
+  .load-words{bottom:calc(14px + var(--bars))}
+}
+@media(max-height:340px) and (orientation:landscape){.eye{display:none}}
+@media(max-height:270px) and (orientation:landscape){.lede{display:none}}
+@media(max-width:350px){.brand span{font-size:17px!important}.burger{font-size:16px}nav{padding-inline:14px!important}}
 @media(max-width:600px){nav .btn-sm{display:none}}  /* the opening's own button and the Call Esther bar cover this on phones */
 @media(max-width:480px){.menu-p{box-shadow:none}.brand span{font-size:20px}.brand .mark{width:38px;height:40px}nav{gap:10px;padding-block:14px}.btn-sm{padding:0 17px;font-size:16px;min-height:44px}}
 

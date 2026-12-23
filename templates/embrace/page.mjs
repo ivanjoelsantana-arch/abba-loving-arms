@@ -30,6 +30,9 @@ export const page = (raw) => {
   };
   const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="-258 -208 516 536" aria-hidden="true"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/></svg>`;
   let qn = 0;
+  // animation libraries: each row loads in order, rows load side by side
+  const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+  const libs = [[cdn + 'gsap.min.js', cdn + 'ScrollTrigger.min.js'], ['https://unpkg.com/lenis@1.1.14/dist/lenis.min.js'], ['https://unpkg.com/split-type@0.3.4/umd/index.min.js']];
 
   return `<!DOCTYPE html>
 <html lang="en-CA"><head>
@@ -42,7 +45,11 @@ export const page = (raw) => {
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <script>document.documentElement.classList.add('js','loading')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=${s.font}&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=${s.font}&display=swap">
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=${s.font}&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.dataset.ok=1;this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=${s.font}&display=swap" rel="stylesheet"></noscript>
+${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n')}
+<link rel="preload" as="script" href="_shared/premium2.js"><link rel="preload" as="script" href="_shared/embrace.js">
 <link rel="preload" as="image" href="assets/embrace.webp">
 <link rel="stylesheet" href="_shared/premium2.css">
 <link rel="stylesheet" href="_shared/embrace.css">
@@ -230,11 +237,24 @@ export const page = (raw) => {
 
 <a class="stick btn" id="stick" href="${tel || '#contact'}">${tel ? s.ctaCall : s.cta}</a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
-<script src="_shared/premium2.js"></script>
-<script src="_shared/embrace.js"></script>
+<script>
+/* Starts the page. Outside services (fonts, animation libraries) get 4 seconds; after that the page starts without them.
+   Our own scripts are retried if a download fails, and if they still can't run, a simple version of the page is shown. */
+(function(){
+  var r=document.documentElement,begun=false,waiting=0;
+  function load(src,ok,no,max,n){
+    var s=document.createElement('script');n=n||0;s.src=n?src+(src.indexOf('?')<0?'?':'&')+'r='+n:src;
+    s.onload=ok;s.onerror=function(){if(n<max)setTimeout(function(){load(src,ok,no,max,n+1);},400*(n+1));else no();};document.body.appendChild(s);
+  }
+  function plain(){if(r.dataset.hero)return;r.classList.remove('js','loading','lit-up');r.classList.add('plain');}
+  function hero(){load("_shared/embrace.js",function(){},plain,3);}
+  function begin(){if(begun)return;begun=true;load("_shared/premium2.js",hero,hero,2);}
+  function need(){var over=false;waiting++;return function(){if(over)return;over=true;if(!--waiting)begin();};}
+  var f=document.getElementById('fonts'),got=need();
+  ${JSON.stringify(libs)}.forEach(function(chain){var end=need();(function next(i){i<chain.length?load(chain[i],function(){next(i+1);},end,1):end();})(0);});
+  if(f.dataset.ok)got();else{f.addEventListener('load',got);f.addEventListener('error',got);}
+  setTimeout(begin,4000);setTimeout(plain,15000);
+})();
+</script>
 </body></html>`;
 };

@@ -2,9 +2,11 @@
    Runs after engine/premium2.js (Lenis + GSAP are already wired there). */
 (function(){
   'use strict';
+  if(document.documentElement.classList.contains('plain'))return;  // arrived too late: the simple version is already showing
   const D=document, root=D.documentElement, $=(s,c)=>(c||D).querySelector(s), $$=(s,c)=>[...(c||D).querySelectorAll(s)];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lenis=window.__lenis||null, gsap=window.gsap, ST=window.ScrollTrigger;
+  if(!(gsap&&ST))root.classList.add('still');   // scroll effects unavailable: rows scroll by hand instead
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
   const io3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out3=t=>1-Math.pow(1-t,3);
   const seg=(t,a,b,e)=>{const v=clamp((t-a)/(b-a));return e?e(v):v;};
@@ -21,23 +23,37 @@
   const outline=(p,i)=>new Path2D(p.split(/(?=M)/)[i]);
   const handP=outline(dP,1), handG=outline(dG,1);
 
-  const photo=new Image(); let photoOK=false; photo.onload=()=>{photoOK=true;}; photo.src='assets/embrace.webp';
+  const photo=new Image(); let photoOK=false; photo.onload=()=>{photoOK=true;};
+  let tries=0; photo.onerror=()=>{if(++tries<5)setTimeout(()=>{photo.src='assets/embrace.webp?r='+tries;},500*tries);}; photo.src='assets/embrace.webp';
 
-  let W=0,H=0,dpr=1,small=false,LO,HE,R1;
+  let W=0,H=0,dpr=1,small=false,side=false,navH=0,key='',LO,HE,R1;
+  const sideways=matchMedia('(max-height:500px) and (orientation:landscape)');
   const copy=$('#heroCopy'), cap=$('#heroCap'), nav=$('#nav'), hero=$('#top');
+  // everything the drawing was measured from; when any of it changes, the opening is measured again before the next picture is drawn
+  const shape=()=>[cv.clientWidth,cv.clientHeight,copy.offsetTop,copy.offsetHeight,devicePixelRatio].join();
+  function refit(){layout();scrollHero();}
+  const snug=n=>{hero.dataset.snug=n;hero.classList.toggle('snug',n>0);};
   function layout(){
-    const r=cv.getBoundingClientRect(); W=r.width; H=r.height; dpr=Math.min(devicePixelRatio||1,2);
-    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); small=W<=900;
+    const r=cv.getBoundingClientRect(); W=r.width; H=r.height; dpr=Math.min(devicePixelRatio||1,2); if(!W||!H){W=H=0;key='';return;}
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); side=sideways.matches; small=W<=900&&!side;
+    if(!navH||!nav.classList.contains('solid'))navH=nav.offsetHeight;
+    // short screens or large text: tighten the words step by step until the heart has room of its own
+    const top=navH+6, room=()=>copy.offsetTop-top-14; let free=0;
+    if(small)for(let n=0;n<4;n++){snug(n);free=room();if(free>=[170,130,100,0][n])break;}else snug(0);
+    key=shape();
     // on phones the stage is as tall as the screen gets; V is the part you can see while the browser's bars are showing
-    const V=small?Math.min(H,copy.offsetTop+copy.offsetHeight+Math.max(26,H*.034)):H;
+    const V=small?Math.min(H,copy.offsetTop+copy.offsetHeight+Math.max(26,H*.034)):side?Math.min(H,copy.offsetTop+copy.offsetHeight+12):H;
     LO={x:W/2,y:V*(small?.42:.44),s:Math.min(W*.66,V*.56)/536};
     if(small){
-      const top=nav.offsetHeight+6, free=copy.offsetTop-top-14, size=clamp(Math.min(free,W*.86),150,520);
+      const size=clamp(Math.min(free,W*.86),40,520);
       HE={x:W/2,y:top+free/2,s:size/536};
+    }else if(side){
+      const size=Math.min(W*.36,V-navH-16);
+      HE={x:W-clamp(W*.05,20,80)-W*.2,y:navH+4+(V-navH-16)/2,s:size/536};
     }else{
-      const size=Math.min(W*.43,H*.8), pad=Math.max(clamp(W*.05,20,80),(W-1360)/2+clamp(W*.05,20,80));
+      const size=Math.min(W*.43,H*.8,H-navH-24), pad=Math.max(clamp(W*.05,20,80),(W-1360)/2+clamp(W*.05,20,80));
       const clear=pad+Math.min(W*.46,660)+10;                               // never let the heart reach the headline
-      HE={x:Math.min(W-size*.47-16,Math.max(W-pad-size*.47,clear+size*.47)),y:H*.535,s:size/536};
+      HE={x:Math.min(W-size*.47-16,Math.max(W-pad-size*.47,clear+size*.47)),y:Math.max(H*.535,navH+8+size/2),s:size/536};
     }
     // final full-bleed photo: cover on wide screens, both faces kept in frame on phones
     const pw=W/H<.95?Math.max(W/.58,H*.6*4/3):Math.max(W,H*4/3), ph=pw*.75;
@@ -75,10 +91,11 @@
     if(word>0){ctx.globalAlpha*=word;ctx.fillStyle=purple;ctx.fill(Wd);}ctx.restore();
   }
 
-  let T=reduce?99:0, last=0, sp=0, visible=true, done=false, waited=0;
+  let T=reduce?99:0, shown=reduce?1:0, rush=performance.now()>3500?1.7:1, last=0, sp=0, visible=true, done=false, waited=0;
   const beat=t=>{const b=(c,w,a)=>a*Math.exp(-Math.pow((t-c)/w,2));return 1+b(2.45,.075,.055)+b(2.72,.1,.035);};
 
   function scene(now){
+    if(!W)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const bloom=seg(T,3.0,3.85,io3), move=seg(T,3.45,4.6,io3), t=now/1000;
 
@@ -117,7 +134,7 @@
     if(bloom>0){
       const o={x:lerp(LO.x,HE.x,move),y:lerp(LO.y,HE.y,move),s:lerp(LO.s,HE.s,move)};
       if(bloom<1){ctx.save();ctx.beginPath();ctx.arc(LO.x,LO.y,bloom*Math.hypot(W,H)*.62+1,0,7);ctx.clip();}
-      const ph=photoOK?seg(T,3.5,4.55,io3):0, breathe=done?1+Math.sin(t*1.1)*.004:1;
+      const ph=photoOK?io3(shown):0, breathe=done?1+Math.sin(t*1.1)*.004:1;
       const e=io3(clamp(sp/.74)), s1=Math.max(W/165,H/125), S=o.s*Math.pow(s1/o.s,e);
       const ax=lerp(o.x,W/2,out3(e)), ay=lerp(o.y-(60-20)*o.s,H/2,out3(e));      // anchor: (0,20) in logo units
 
@@ -178,14 +195,16 @@
     if(done)return; done=true; root.classList.remove('loading','lit-up'); if(lenis)lenis.start(); if(ST)ST.refresh();
   }
   function frame(now){
-    const dt=Math.min(.05,(now-last)/1000||0); last=now;
+    const dt=clamp((now-last)/1000||0,0,.2); last=now;   // keeps real time on slow phones
+    if((visible||!done)&&shape()!==key)refit();
+    if(photoOK&&T>=3.5&&shown<1)shown=Math.min(1,shown+dt/1.05);
     if(T<7){
       // hold on the logo until the photo is ready, but never for long
-      if(T<3.45&&T+dt>=3.45&&!photoOK&&waited<3){waited+=dt;}else T+=dt;
+      if(T<3.45&&T+dt>=3.45&&!photoOK&&waited<3){waited+=dt;}else T+=dt*(T<3.45?rush:1);   // slow start? play the loader faster
       if(T>=3.0&&!done)root.classList.add('lit-up');
       if(T>=3.9)unlock();
     }
-    if(visible||!done)scene(now);
+    if(visible||!done){scene(now);if(W&&!root.dataset.hero)root.dataset.hero='on';}
     requestAnimationFrame(frame);
   }
   function skip(){if(T<3)T=3;}
@@ -199,11 +218,13 @@
   photo.decode?photo.decode().catch(()=>{}):0;
   requestAnimationFrame(t=>{last=t;frame(t);});
   scrollHero(); addEventListener('scroll',scrollHero,{passive:true});
-  let rw=innerWidth,rh=innerHeight;
-  addEventListener('resize',()=>{const phoneBar=small&&innerWidth===rw&&Math.abs(innerHeight-rh)<140;
-    if(phoneBar){if(innerHeight>H+1){D.documentElement.style.setProperty('--full',innerHeight+'px');layout();scrollHero();}return;}  // screen turned out taller than reported: grow once to fill it
-    D.documentElement.style.removeProperty('--full');rw=innerWidth;rh=innerHeight;layout();scrollHero();});
-  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{layout();scrollHero();if(ST&&done)ST.refresh();});
+  let rw=innerWidth;
+  addEventListener('resize',()=>{
+    if(innerWidth!==rw){rw=innerWidth;root.style.removeProperty('--full');}
+    else if((small||side)&&innerHeight>cv.clientHeight+1)root.style.setProperty('--full',innerHeight+'px');  // screen turned out taller than reported: grow to fill it
+  });
+  // late fonts change the length of the page, so the scroll scenes are measured again
+  if(D.fonts&&ST){let ft;const again=()=>{clearTimeout(ft);ft=setTimeout(()=>{if(done)ST.refresh();},200);};D.fonts.ready.then(again);if(D.fonts.addEventListener)D.fonts.addEventListener('loadingdone',again);}
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(hero);
 
   /* ================= words ================= */

@@ -9,10 +9,17 @@
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <script>document.documentElement.classList.add('js','loading')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap">
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.dataset.ok=1;this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+<link rel="preload" as="script" href="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js">
+<link rel="preload" as="script" href="https://unpkg.com/split-type@0.3.4/umd/index.min.js">
+<link rel="preload" as="script" href="_shared/premium2.js?v=538662a0"><link rel="preload" as="script" href="_shared/embrace.js?v=eb12153c">
 <link rel="preload" as="image" href="assets/embrace.webp">
 <link rel="stylesheet" href="_shared/premium2.css?v=0e876e1f">
-<link rel="stylesheet" href="_shared/embrace.css?v=606ff240">
+<link rel="stylesheet" href="_shared/embrace.css?v=8afe4eb2">
 <style>:root{--disp:'Sorts Mill Goudy',Georgia,serif;--sans:'Jost','Century Gothic',sans-serif}</style>
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Abba Loving Arms","description":"When you can’t be there, Esther is. One-on-one companionship for your mom or dad in Brampton, at home or in their care residence. The same warm face every visit.","founder":{"@type":"Person","name":"Esther Delgado"},"areaServed":"Brampton, Ontario","address":{"@type":"PostalAddress","streetAddress":"Marshall Dr","addressLocality":"Brampton","addressRegion":"ON","postalCode":"L6V 3C8","addressCountry":"CA"},"telephone":"(365) 356-2527","url":"https://abba-loving-arms.vercel.app"}</script>
@@ -202,10 +209,23 @@
 
 <a class="stick btn" id="stick" href="tel:+13653562527">Call Esther</a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
-<script src="_shared/premium2.js?v=538662a0"></script>
-<script src="_shared/embrace.js?v=14466e50"></script>
+<script>
+/* Starts the page. Outside services (fonts, animation libraries) get 4 seconds; after that the page starts without them.
+   Our own scripts are retried if a download fails, and if they still can't run, a simple version of the page is shown. */
+(function(){
+  var r=document.documentElement,begun=false,waiting=0;
+  function load(src,ok,no,max,n){
+    var s=document.createElement('script');n=n||0;s.src=n?src+(src.indexOf('?')<0?'?':'&')+'r='+n:src;
+    s.onload=ok;s.onerror=function(){if(n<max)setTimeout(function(){load(src,ok,no,max,n+1);},400*(n+1));else no();};document.body.appendChild(s);
+  }
+  function plain(){if(r.dataset.hero)return;r.classList.remove('js','loading','lit-up');r.classList.add('plain');}
+  function hero(){load("_shared/embrace.js?v=eb12153c",function(){},plain,3);}
+  function begin(){if(begun)return;begun=true;load("_shared/premium2.js?v=538662a0",hero,hero,2);}
+  function need(){var over=false;waiting++;return function(){if(over)return;over=true;if(!--waiting)begin();};}
+  var f=document.getElementById('fonts'),got=need();
+  [["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"],["https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"],["https://unpkg.com/split-type@0.3.4/umd/index.min.js"]].forEach(function(chain){var end=need();(function next(i){i<chain.length?load(chain[i],function(){next(i+1);},end,1):end();})(0);});
+  if(f.dataset.ok)got();else{f.addEventListener('load',got);f.addEventListener('error',got);}
+  setTimeout(begin,4000);setTimeout(plain,15000);
+})();
+</script>
 </body></html>
