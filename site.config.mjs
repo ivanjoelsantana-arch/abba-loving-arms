@@ -1,0 +1,199 @@
+// site.config.mjs: every word, colour and contact detail on the Abba Loving Arms site.
+// Edit here, then run ./build.sh. Copy changes never need anything else.
+
+export default {
+  slug: 'abba-loving-arms',
+  wm: 'Abba Loving Arms',
+  style: 'H',                      // H = "The Embrace" (templates/embrace), built from the logo
+
+  // ---- CONTACT: fill these in before launch. Empty values show a clear placeholder. ----
+  contact: {
+    phone: '(365) 356-2527',                     // e.g. '905-555-0123'
+    whatsapp: '13653562527',                  // digits only with country code, e.g. '19055550123'
+    email: '',                     // e.g. 'esther@abbalovingarms.ca'
+    hours: '8:00 AM to 6:00 PM',
+    address: 'Marshall Dr, Brampton, ON L6V 3C8, Canada',
+  },
+  siteUrl: 'https://abba-loving-arms.vercel.app',                     // e.g. 'https://abbalovingarms.ca' (used for link previews)
+
+  // ---- design: brand purple and gold, sampled from the logo ----
+  font: 'Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1',
+  disp: "'Sorts Mill Goudy',Georgia,serif",
+  sans: "'Jost','Century Gothic',sans-serif",
+
+  meta: {
+    title: 'Abba Loving Arms | Companionship for Seniors in Brampton, Ontario',
+    desc: 'When you can\'t be there, Esther is. One-on-one companionship for your mom or dad in Brampton, at home or in their care residence. The same warm face every visit.',
+  },
+
+  nav: [['Esther', '#esther'], ['Visits', '#visits'], ['How it starts', '#start'], ['Questions', '#questions']],
+  cta: 'Talk to Esther',
+  ctaCall: 'Call Esther',           // the bar at the bottom on phones; dials the number above
+
+  loader: ['Loved.', 'Valued.', 'Remembered.', 'Never forgotten.'],
+
+  hero: {
+    eye: 'Companionship for seniors in Brampton',
+    h: 'When you can\'t be there, <em>Esther is.</em>',
+    p: 'One-on-one company for your mom or dad, at home or in their care residence. The same warm face every visit, and no rushing off.',
+    second: 'See what a visit looks like',
+    capK: 'She has had enough appointments.',
+    capH: 'What she\'d like is <em>company.</em>',
+    alt: 'Esther Delgado smiling with her arm around an older woman in a turquoise sweater',
+  },
+
+  problem: {
+    lines: [
+      'You call. She says she\'s fine.',
+      'She always says she\'s fine. Then she asks what day you\'re coming, and you can hear the TV go back up before you\'ve hung up.',
+      'So you work out who can go this week, between your job, your kids and the drive. Some weeks the answer is nobody.',
+      'She\'s safe. She\'s fed. She\'s lonely. <em>And you know it.</em>',
+    ],
+    stat: '57%',
+    statText: 'of Canadians aged 50 and older experience loneliness. That number hasn\'t improved since 2022.',
+    statSrc: 'National Institute on Ageing, 2025 Ageing in Canada Survey',
+    statUrl: 'https://niageing.ca/reports/perspectives-on-growing-older-in-canada-the-2025-nia-ageing-in-canada-survey/',
+  },
+
+  others: {
+    h: 'Why most help <s>doesn\'t help</s>',
+    p: 'You may have tried one of these already.',
+    rows: [
+      ['The flying visit', 'Fifteen minutes, in and out. The pills get taken. Nobody asks about her week.'],
+      ['The revolving door', 'A new face on Tuesday, another on Friday. She explains herself from scratch every time, until she stops bothering.'],
+      ['The warm body', 'Three hours in the same room as somebody on their phone.'],
+      ['The long wait', '"We\'ll sort something out after the holidays." She has heard that one before.'],
+    ],
+  },
+
+  story: {
+    h: 'Esther noticed who <em>never got visitors.</em>',
+    p: [
+      'Esther Delgado worked in the cleaning industry for years, until her doctor told her that her hands had taken enough. So she started over and trained as a Personal Support Worker.',
+      'Her clinical placement was in a retirement home. The residents had their meals, their medication and their beds made. What many of them didn\'t have was a regular visit from anyone.',
+      'So she sat down. She asked about their lives and listened to the answers. She fixed their hair, did their nails, held their hands and danced with them. That is still the job today.',
+    ],
+    quote: 'I often thought about my own parents and how much I wished I had them here so I could care for them with the same love and tenderness.',
+    sign: 'Esther Delgado, founder',
+    nameK: 'About the name',
+    nameP: '"Abba is inspired by my faith and the meaning of Abba, our Heavenly Father. Loving Arms represents the belief that a hug can communicate what words sometimes cannot."',
+    alt: 'Esther Delgado with her arm around an older man in his room',
+  },
+
+  visits: {
+    h: 'What an afternoon with Esther looks like',
+    p: 'Pick one, mix them, or let your mom decide on the day.',
+    hint: 'Keep scrolling',
+    items: [
+      { img: 'company', shape: 'wide', t: 'Company', h: 'Somebody to talk to', p: 'Coffee, photo albums, the story you\'ve heard forty times. Esther hasn\'t heard it yet.', alt: 'Esther leaning in beside an older woman in a bright turquoise turtleneck' },
+      { img: 'party', shape: 'tall', t: 'Special events', h: 'She goes with him to the party', p: 'Birthdays, weddings, anniversaries. Esther stays by his side, so you can be a guest and not the caregiver.', alt: 'An older man laughing over a mug of coffee, wearing a birthday ribbon, with a hand on his shoulder' },
+      { img: 'drawing', shape: 'tall', t: 'Cognitive stimulation', h: 'Good work for a busy mind', p: 'Drawing, puzzles, word games, the music of their twenties. It feels like fun because it is.', alt: 'An older woman sketching a portrait beside a window full of flowers and family photos' },
+      { img: 'outing', shape: 'tall', t: 'Errands', h: 'Out of the house, properly', p: 'Groceries, the pharmacy, a haircut, some sun. Company there, company back, and no hurrying.', alt: 'Esther outdoors in the sun with an older man in a wheelchair' },
+      { img: 'garden', shape: 'wide', t: 'Recreation', h: 'Something to look forward to', p: 'Crafts on the patio, cards, a walk around the garden, a dance in the living room.', alt: 'An older woman in a wide sun hat working on a craft in the garden, with Esther\'s hand helping' },
+      { img: 'flowers', shape: 'tall', t: 'Pampering', h: 'Hair done. Nails done.', p: 'Because feeling looked after and feeling looked at are both good for a person.', alt: 'An older woman in glasses holding a large bouquet of flowers' },
+    ],
+  },
+
+  band: {
+    q: 'Everyone deserves to feel loved, valued, remembered, and <em>never forgotten.</em>',
+    by: 'Esther Delgado',
+    alt: 'An older couple in wheelchairs holding hands, wearing red roses',
+    h: 'And you get to be her kid again.',
+    list: [
+      'Sundays that are a visit, not a chore list.',
+      'A straight answer when you ask how she\'s doing.',
+      'A Tuesday night where you aren\'t carrying it alone.',
+    ],
+  },
+
+  start: {
+    h: 'Let Mom <em>be the judge.</em>',
+    p: 'You don\'t have to be sold on Esther. Your mom does. So here is how it works.',
+    steps: [
+      ['Call', 'Ten minutes on the phone. Tell Esther about your mom: what she used to love, what she has stopped doing, what still makes her laugh.'],
+      ['Meet', 'Esther comes by to say hello while you\'re there. Tea, a chat, no paperwork on the kitchen table.'],
+      ['Ask her', 'After the first visit, ask your mom one question: would you like her to come back? If it\'s a no, that\'s the end of it.'],
+    ],
+    warnH: 'There is only one Esther.',
+    warnP: 'She works from 8:00 AM to 6:00 PM, and she won\'t squeeze your mom in between two other people. When her week is full, it\'s full.',
+  },
+
+  // ---- PLACEHOLDER testimonials. Replace with real ones, then set placeholder: false. ----
+  words: {
+    placeholder: true,
+    h: 'What families say',
+    items: [
+      { q: 'Mom asks what day Esther\'s coming before she asks what day I\'m coming. I\'ve decided to be fine with that.', n: 'Client name', r: 'Daughter, Brampton' },
+      { q: 'Dad sent the last two caregivers home. Esther got a second cup of coffee and a story about the navy.', n: 'Client name', r: 'Son, Mississauga' },
+      { q: 'I used to call to check on her. Now I call to hear what they got up to.', n: 'Client name', r: 'Daughter, Caledon' },
+    ],
+  },
+
+  faq: {
+    h: 'Ask the <em>awkward ones.</em>',
+    p: 'These are the questions families ask each other when no one in the business is listening.',
+    groups: [
+      ['Trust', [
+        ['I don\'t want a complete stranger in Mom\'s house. How do I know I can trust her?',
+          'You don\'t yet, and a website can\'t fix that. So test her. Be in the room for the first visit. Ask for references, a police vulnerable sector check and proof of her training. Ask the same of anyone else you\'re considering, and be wary of whoever hesitates. Then watch your mom\'s face. You\'ll learn more in half an hour than any brochure could tell you.'],
+        ['Will it be a different person every time?',
+          'No. You\'re hiring Esther, so Esther comes. Your mom tells her the story about the cottage once, and the week after, Esther asks how it ended.'],
+        ['Is she just going to sit there on her phone?',
+          'Then you\'d be paying for a quieter version of the problem. Esther comes to talk, draw, walk, play cards, do hair, do nails and put the music on. After each visit, ask your mom what they did. If the answer is "nothing much" twice in a row, stop booking.'],
+        ['What if something goes missing?',
+          'Everyone thinks it and hardly anyone asks. Before any helper starts, this one included, put the good jewellery away, keep bank cards and PINs out of it, and write a short list of what\'s in the house. An honest companion will be glad you did, because it protects her too.'],
+      ]],
+      ['Mom and Dad', [
+        ['Mom says she\'s fine and doesn\'t need anybody. What if she refuses?',
+          'Plenty of parents do at first. She hears "caregiver" and thinks her independence is about to go. So don\'t hire her a caregiver. Introduce a friend who likes cards. Start with one short visit while you\'re there, with nothing to sign up for. And if she digs in, tell her it\'s for your peace of mind. She\'ll do for you what she won\'t do for herself.'],
+        ['Mom\'s already in a care home. Isn\'t that their job?',
+          'Their job is keeping a whole floor of residents safe, clean, fed and on their medication, and good staff are run off their feet doing it. Esther trained in a retirement home and saw what was left over: the long middle of the day with nobody in it. That\'s the part she comes for.'],
+        ['Dad has dementia and some days he isn\'t easy. Can she handle a bad day?',
+          'Tell Esther what a bad day looks like before she meets him: what sets it off, what settles it, which song works. She\'ll tell you honestly whether she\'s right for him. If he needs nursing, or two people to help him move, that\'s a different service and she\'ll say so.'],
+        ['Will she give Mom her pills and a bath?',
+          'No. This is companionship, not nursing or personal care. Esther is there for the hours when nothing medical is happening and your mom still needs somebody. If she already has a nurse or a PSW, keep them. Esther fits around them.'],
+      ]],
+      ['You', [
+        ['I live an hour away. How will I really know what\'s going on?',
+          '"She\'s fine" tells you nothing. Ask Esther for what you actually want to know: did she eat, did she laugh, did anything seem off. On the first call, tell her how you\'d like to hear it, by phone or by WhatsApp.'],
+        ['How much is this going to cost me, and am I locked in?',
+          'You\'ll have the hourly rate, the shortest visit she does and anything that costs extra on the first call, before anyone visits. Then start with one visit. If it isn\'t worth it to your mom, don\'t book a second.'],
+        ['I feel guilty paying someone to spend time with my own mother.',
+          'You aren\'t paying someone to love her for you. You already do that, usually while doing six other things. You\'re giving her an afternoon of somebody\'s full attention, so that when you walk in you can skip the chore list and sit down.'],
+        ['Is this a religious thing?',
+          'Esther\'s faith is why she does this, and it\'s where the name comes from. Your parent doesn\'t have to share it. The visit runs on their music, their stories and their beliefs.'],
+      ]],
+    ],
+  },
+
+  checklist: {
+    h: 'Not ready to call? Take this with you.',
+    p: 'Nine questions to ask before anyone sits down with your mom. Use them on every person you interview, Esther included.',
+    items: [
+      ['Will it be the same person every visit?', ''],
+      ['Can I see a police vulnerable sector check, and how recent is it?', ''],
+      ['Can I call two families you\'ve worked with?', ''],
+      ['If you\'re a PSW, are you on Ontario\'s public register?', 'Registration is voluntary, so a "no" isn\'t a red flag. A "yes" means you can look them up at hscpoa.com.'],
+      ['What will you and Mom actually do for two hours?', ''],
+      ['What is the hourly rate, the shortest visit, and what costs extra?', ''],
+      ['Who tells me how it went, and when?', ''],
+      ['What happens when you\'re sick?', ''],
+      ['Can I be there for the first visit?', ''],
+    ],
+    btn: 'Print the list',
+  },
+
+  close: {
+    h: 'Give her something to look forward to <em>this week.</em>',
+    p: 'A month from now, somebody could be sitting across from your mom, hearing all about the old neighbourhood. Or it could be one more month of meaning to call.',
+    ps: '<b>P.S.</b> If you scrolled straight down here: Esther is one person who spends unhurried time with your mom or dad. Start with a phone call, meet her together, and let your parent decide whether she comes back.',
+    btn: 'Ask Esther to call me',
+  },
+
+  place: {
+    h: 'Based in Brampton',
+    p: 'Not sure you\'re close enough? Ask. The worst answer is a friendly no.',
+  },
+
+  foot: 'One loving embrace at a time.',
+};
