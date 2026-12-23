@@ -126,7 +126,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 </div></section>
 
 <!-- VISITS: sideways scroll on desktop, swipe on mobile -->
-<section class="visits" id="visits"><div class="visits-pin" id="visitsPin"><div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" id="visitSilk"></div><div class="track" id="track" tabindex="0" role="region" aria-label="${attr(s.visits.h)}">
+<section class="visits" id="visits"><div class="visits-pin" id="visitsPin"><div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" id="visitSilk"></div><div class="track" id="track" tabindex="0" role="region" aria-label="${attr(s.visits.h)}" style="--n:${s.visits.items.length}">
   <header class="v-h"><h2>${s.visits.h}</h2><p>${s.visits.p}</p><span class="v-hint"><span class="only-d">${s.visits.hint}</span><span class="only-m">Swipe</span><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6h57M52 1l5 5-5 5"/></svg></span></header>
   ${s.visits.items.map(v => `<article class="v ${v.shape}"><div class="v-img"><img src="assets/${v.img}.webp" alt="${attr(v.alt)}" loading="lazy"></div><p class="v-t">${v.t}</p><h3>${v.h}</h3><p class="v-p">${v.p}</p></article>`).join('\n  ')}
 </div></div></section>

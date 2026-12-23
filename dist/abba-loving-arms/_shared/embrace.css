@@ -478,6 +478,8 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .stick.show{transform:none;opacity:1;visibility:visible}
 }
 @media(max-height:500px) and (orientation:landscape){  /* phone turned sideways: words left, heart right */
+  :root{--sec:64px}
+  .problem{padding-top:max(24px,calc(100px - var(--bars)))}
   .hero-copy{left:clamp(20px,5vw,80px);right:auto;width:50vw;top:64px;bottom:calc(12px + var(--bars));transform:none;text-align:left;display:flex;flex-direction:column;justify-content:center}
   .eye{font-size:15px;line-height:1.35}
   .hero h1{font-size:clamp(28px,min(5vw,12vh),46px);margin:4px 0 8px}
@@ -491,6 +493,21 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
 @media(max-height:340px) and (orientation:landscape){.eye{display:none}}
 @media(max-height:270px) and (orientation:landscape){.lede{display:none}}
 @media(max-width:350px){.brand span{font-size:17px!important}.burger{font-size:16px}nav{padding-inline:14px!important}}
+@media(max-width:600px){  /* phones: about 130px between one section's last line and the next one's first */
+  :root{--sec:66px}
+  .problem{padding-top:max(24px,calc(114px - var(--bars)))}  /* the opening already leaves room for the browser's bars, so take that off here */
+  .stat{margin-top:52px;padding-top:34px}
+  .fails{margin-top:34px}
+  .visits-pin{padding-bottom:36px}
+  /* the heading stays put above the photos while they swipe past underneath */
+  .track{display:grid;grid-template-columns:repeat(var(--n),max-content);gap:26px 22px}
+  .v-h{grid-column:1/-1;grid-row:1;position:sticky;left:0;width:calc(100vw - 2*var(--pad));scroll-snap-align:none;align-self:start}
+  .v-h p{margin-top:16px;font-size:20px}.v-hint{margin-top:20px}
+  .v{grid-row:2}
+  .warn{margin-top:44px}
+  .fg+.fg{margin-top:46px}
+  footer{min-height:0;padding:52px 0 72px}
+}
 @media(max-width:600px){nav .btn-sm{display:none}}  /* the opening's own button and the Call Esther bar cover this on phones */
 @media(max-width:480px){.menu-p{box-shadow:none}.brand span{font-size:20px}.brand .mark{width:38px;height:40px}nav{gap:10px;padding-block:14px}.btn-sm{padding:0 17px;font-size:16px;min-height:44px}}
 
