@@ -28,9 +28,11 @@
   function layout(){
     const r=cv.getBoundingClientRect(); W=r.width; H=r.height; dpr=Math.min(devicePixelRatio||1,2);
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); small=W<=900;
-    LO={x:W/2,y:H*(small?.42:.44),s:Math.min(W*.66,H*.56)/536};
+    // on phones the stage is as tall as the screen gets; V is the part you can see while the browser's bars are showing
+    const V=small?Math.min(H,copy.offsetTop+copy.offsetHeight+Math.max(26,H*.034)):H;
+    LO={x:W/2,y:V*(small?.42:.44),s:Math.min(W*.66,V*.56)/536};
     if(small){
-      const top=nav.offsetHeight+6, free=H-top-copy.offsetHeight-Math.max(26,H*.034)-14, size=clamp(Math.min(free,W*.86),150,520);
+      const top=nav.offsetHeight+6, free=copy.offsetTop-top-14, size=clamp(Math.min(free,W*.86),150,520);
       HE={x:W/2,y:top+free/2,s:size/536};
     }else{
       const size=Math.min(W*.43,H*.8), pad=Math.max(clamp(W*.05,20,80),(W-1360)/2+clamp(W*.05,20,80));
@@ -167,7 +169,7 @@
 
   function scrollHero(){
     const span=hero.offsetHeight-H; sp=reduce?0:clamp((scrollY-hero.offsetTop)/span);
-    cv.parentNode.style.setProperty('--sp',sp.toFixed(3));
+    cv.parentNode.style.setProperty('--sp',sp.toFixed(3)); hero.classList.toggle('deep',sp>.5);
     const f=1-seg(sp,.03,.22); copy.style.opacity=f; copy.style.visibility=f<=0?'hidden':'visible'; copy.style.translate=`0 ${(1-f)*-46}px`;
     const c=seg(sp,.66,.84,out3); cap.style.opacity=c; cap.style.translate=`0 ${(1-c)*44}px`;
   }
@@ -198,7 +200,9 @@
   requestAnimationFrame(t=>{last=t;frame(t);});
   scrollHero(); addEventListener('scroll',scrollHero,{passive:true});
   let rw=innerWidth,rh=innerHeight;
-  addEventListener('resize',()=>{const phoneBar=small&&innerWidth===rw&&Math.abs(innerHeight-rh)<140;if(phoneBar)return;rw=innerWidth;rh=innerHeight;layout();scrollHero();});
+  addEventListener('resize',()=>{const phoneBar=small&&innerWidth===rw&&Math.abs(innerHeight-rh)<140;
+    if(phoneBar){if(innerHeight>H+1){D.documentElement.style.setProperty('--full',innerHeight+'px');layout();scrollHero();}return;}  // screen turned out taller than reported: grow once to fill it
+    D.documentElement.style.removeProperty('--full');rw=innerWidth;rh=innerHeight;layout();scrollHero();});
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{layout();scrollHero();if(ST&&done)ST.refresh();});
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(hero);
 
