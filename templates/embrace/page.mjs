@@ -66,8 +66,8 @@ export const page = (raw) => {
 
 <!-- MENU: slides in from the right; sits outside the nav so the nav can hide without taking it along -->
 <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
-  <div class="menu-p">
-    <div class="menu-t">${mark('light')}<button class="burger x" id="menuX" type="button" autofocus><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
+  <div class="menu-p" id="menuP" tabindex="-1" autofocus>
+    <div class="menu-t">${mark('light')}<button class="burger x" id="menuX" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
     <ul>${s.menu.filter(([, h]) => h !== '#families' || !s.words.placeholder).map(([t, h], i) => `<li style="--i:${i}"><a href="${h}">${t}</a></li>`).join('')}</ul>
     <div class="menu-b"><a class="btn" href="#contact">${s.cta}</a>${tel ? `<p>Or call <a class="tel" href="${tel}">${c.phone}</a><span>${c.hours}</span></p>` : ''}</div>
   </div>

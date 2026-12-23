@@ -266,7 +266,7 @@
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   /* menu: a real dialog, so Escape, screen readers and keyboard focus all behave.
      Its listener runs first (capture) and frees the page; the link code below then does the scrolling. */
-  const menu=$('#menu'), menuBtn=$('#menuBtn'), menuLinks=$$('li a',menu); let menuT=0;
+  const menu=$('#menu'), menuP=$('#menuP'), menuBtn=$('#menuBtn'), menuLinks=$$('li a',menu); let menuT=0;
   const freeScroll=()=>{root.style.overflow='';root.style.paddingRight='';if(lenis&&done)lenis.start();menuBtn.setAttribute('aria-expanded','false');};
   function openMenu(){
     if(menu.open)return;
@@ -274,15 +274,16 @@
     menuLinks.forEach(a=>{a.removeAttribute('aria-current');if(past($(a.getAttribute('href'))))here=a;});
     if(here&&(here===last||!past(contact)))here.setAttribute('aria-current','true');
     root.style.paddingRight=innerWidth-root.clientWidth+'px'; root.style.overflow='hidden'; if(lenis)lenis.stop();
-    menu.showModal(); menu.getBoundingClientRect(); menu.classList.add('on'); menuBtn.setAttribute('aria-expanded','true');
+    menu.classList.remove('off'); menu.showModal(); menuP.focus({preventScroll:true}); menuP.scrollTop=0; menu.classList.add('on');   // focus first, then move menuBtn.setAttribute('aria-expanded','true');
   }
   function closeMenu(then){
-    if(!menu.open||menuT)return; menu.classList.remove('on'); freeScroll();
+    if(!menu.open||menuT)return; menu.classList.replace('on','off'); freeScroll();
     menuT=setTimeout(()=>{menuT=0;menu.close();if(then)then();else menuBtn.focus({preventScroll:true});},reduce?0:420);
   }
   menuBtn.addEventListener('click',openMenu); $('#menuX').addEventListener('click',()=>closeMenu());
   menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu();});
-  menu.addEventListener('close',()=>{menu.classList.remove('on');freeScroll();});
+  menu.addEventListener('close',()=>{menu.classList.remove('on','off');freeScroll();});
+  addEventListener('pointerdown',()=>root.classList.add('touch'),true); addEventListener('keydown',()=>root.classList.remove('touch'),true);
   menu.addEventListener('click',e=>{
     const a=e.target.closest('a'); if(!a){if(!e.target.closest('.menu-p'))closeMenu();return;}
     const h=a.getAttribute('href'), t=h[0]==='#'?$(h):null; closeMenu(()=>{if(t)t.focus({preventScroll:true});});
