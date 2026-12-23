@@ -63,7 +63,9 @@
       parts.push({tx,ty,g,u,sx:.5+Math.cos(a)*r*.75,sy:.5+Math.sin(a)*r*.75,z:.5+Math.random()*1.1,w:Math.random()*6.283,b:(Math.random()-.5)*1.1});
     }
   }
-  const motes=Array.from({length:22},()=>({x:Math.random(),y:Math.random(),z:.35+Math.random()*.6,v:.35+Math.random()*.7,w:Math.random()*6.283,l:Math.random()<.35}));
+  // floating lights in the opening section: deeper gold and purple than the loader's, so they show on the pale silk
+  const dayG=glow('196,142,48'), dayP=glow('118,70,182');
+  const motes=Array.from({length:36},(_,i)=>({x:Math.random(),y:(i+Math.random())/36,z:.4+Math.random()*.85,v:.5+Math.random()*.8,w:Math.random()*6.283,p:i%9<4}));
 
   const at=(o,k=1)=>{ctx.translate(o.x,o.y);ctx.scale(o.s*k,o.s*k);ctx.translate(0,-60);};
   function drawLogo(o,k,purple,gold,word,a){
@@ -152,8 +154,12 @@
       if(bloom<1)ctx.restore();
       if(done&&sp<.5){
         const a=(1-seg(sp,.1,.5))*seg(T,4.4,5.6);
-        for(const m of motes){const y=(m.y-t*.012*m.v)%1,yy=(y<0?y+1:y)*H,x=(small?m.x:.42+m.x*.58)*W+Math.sin(t*.35*m.v+m.w)*20,z=9*m.z;
-          ctx.globalAlpha=a*(.3+.3*Math.sin(t*.9+m.w));ctx.drawImage(m.l?spL:spG,x-z,yy-z,z*2,z*2);}
+        const mt=reduce?0:t, n=small?24:36;
+        for(let i=0;i<n;i++){
+          const m=motes[i], z=9.5*m.z, y=(((m.y-mt*.017*m.v)%1)+1)%1*(H+2*z)-z, x=(small?m.x:.4+m.x*.6)*W+Math.sin(mt*.45*m.v+m.w)*30;
+          const face=1-.7*(1-seg(Math.hypot(x-HE.x,y-HE.y+30*HE.s)/(215*HE.s),.8,1.1));                    // stay faint over the faces
+          ctx.globalAlpha=a*face*(.46+.2*Math.sin(mt*.95+m.w*3));ctx.drawImage(m.p?dayP:dayG,x-z,y-z,z*2,z*2);
+        }
         ctx.globalAlpha=1;
       }
     }
