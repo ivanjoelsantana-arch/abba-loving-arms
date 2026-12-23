@@ -123,7 +123,9 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
     <blockquote data-reveal><p>“${s.story.quote}”</p><cite>${s.story.sign}</cite></blockquote>
     <div class="name" data-reveal>${mark()}<div><h3>${s.story.nameK}</h3><p>${s.story.nameP}</p></div></div>
   </div>
-</div></section>
+</div>
+<div class="wrap tagline"><p class="tag-n" data-reveal>${s.wm}</p><p class="tag-l" data-lines>${s.tagline}</p></div>
+</section>
 
 <!-- VISITS: sideways scroll on desktop, swipe on mobile -->
 <section class="visits" id="visits"><div class="visits-pin" id="visitsPin"><div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" id="visitSilk"></div><div class="track" id="track" tabindex="0" role="region" aria-label="${attr(s.visits.h)}" style="--n:${s.visits.items.length}">
@@ -226,7 +228,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 
 <footer><div class="wrap foot">
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="${attr(s.wm)}, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
-  <p class="foot-line">${s.foot}</p>
+  <p class="foot-line">${s.tagline}</p>
   <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#checklist">Checklist</a><a href="#contact">Contact</a></div>
   <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. Brampton, Ontario.</p>
 </div></footer>

@@ -4,6 +4,8 @@
 export default {
   slug: 'abba-loving-arms',
   wm: 'Abba Loving Arms',
+  // Esther's tagline, word for word. Shows after her story and under the logo in the footer.
+  tagline: 'Where Love, Care &amp; Compassion <em>Embrace Every Life.</em>',
   style: 'H',                      // H = "The Embrace" (templates/embrace), built from the logo
 
   // ---- CONTACT: fill these in before launch. Empty values show a clear placeholder. ----
@@ -199,5 +201,4 @@ export default {
     p: 'Not sure you\'re close enough? Ask. The worst answer is a friendly no.',
   },
 
-  foot: 'One loving embrace at a time.',
 };
