@@ -1,6 +1,6 @@
 // stamp.mjs: stamps site.config.mjs onto the engine -> dist/<slug>/index.html
 import config from './site.config.mjs';
-import { mkdirSync, writeFileSync, copyFileSync, readdirSync, readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync, copyFileSync, readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const c = { ...config, img: true };
 const out = `dist/${c.slug}`;
@@ -14,6 +14,7 @@ copyFileSync('engine/premium2.js', `${out}/_shared/premium2.js`);
 if (c.style === 'H') {
   copyFileSync('templates/embrace/embrace.css', `${out}/_shared/embrace.css`);
   copyFileSync('templates/embrace/embrace.js', `${out}/_shared/embrace.js`);
+  cpSync('templates/embrace/vendor', `${out}/_shared`, { recursive: true });  // animation libraries and fonts
   mkdirSync(`${out}/assets`, { recursive: true });
   const src = `work/${c.slug}/photos`;
   for (const f of readdirSync(src)) if (/\.(webp|jpg|svg)$/.test(f)) copyFileSync(`${src}/${f}`, `${out}/assets/${f}`);

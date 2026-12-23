@@ -17,7 +17,7 @@ export default {
   siteUrl: 'https://abba-loving-arms.vercel.app',                     // e.g. 'https://abbalovingarms.ca' (used for link previews)
 
   // ---- design: brand purple and gold, sampled from the logo ----
-  font: 'Jost:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1',
+  // the font files live in templates/embrace/vendor/fonts and are named in embrace.css
   disp: "'Sorts Mill Goudy',Georgia,serif",
   sans: "'Jost','Century Gothic',sans-serif",
 

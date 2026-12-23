@@ -1,0 +1,6 @@
+Third-party files stored with this site so it never depends on another service.
+
+GSAP 3.12.5 and ScrollTrigger 3.12.5: Copyright 2024 GreenSock. Standard "no charge" licence, https://gsap.com/standard-license
+Lenis 1.1.14: Copyright (c) 2024 darkroom.engineering. MIT Licence, https://github.com/darkroomengineering/lenis/blob/main/LICENSE
+Jost (v20 from Google Fonts): Copyright The Jost Project Authors. SIL Open Font License 1.1, https://openfontlicense.org
+Sorts Mill Goudy (v16 from Google Fonts): Copyright Barry Schwartz. SIL Open Font License 1.1, https://openfontlicense.org
