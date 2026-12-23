@@ -127,6 +127,7 @@ html.loading{overflow:hidden;background:var(--night)}
 .loading.lit-up .hero{--hb:var(--mist)}
 .hero-copy{position:absolute;left:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));top:50%;transform:translateY(-46%);width:min(46vw,660px);z-index:3}
 .eye{font-weight:500;font-size:19px;color:var(--gold-dk);text-wrap:balance}
+.eye span,.foot-c span{display:inline-block;text-wrap:balance}
 .hero h1{font-size:clamp(46px,5.5vw,92px);line-height:1;margin:18px 0 26px}
 .hero h1 em{white-space:nowrap}
 .hero .link i{font-style:normal}
@@ -338,6 +339,7 @@ html:not(.js) .ans{grid-template-rows:1fr;visibility:visible}
 .place h2{font-size:clamp(38px,4vw,62px)}
 address{margin:20px 0;font:400 clamp(21px,1.6vw,25px)/1.45 var(--disp);color:var(--gold-lt)}
 .place-c p{color:var(--lav);margin-bottom:18px}
+.place-c .towns{margin:16px 0 20px;font:400 clamp(23px,1.9vw,28px)/1.3 var(--disp);color:var(--mist);text-wrap:balance}
 
 /* ---------- footer: the engine adds aurora + dots, this gives them the brand's two colours and more room ---------- */
 footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(80px,10vw,130px) 0 44px;display:flex;align-items:flex-end}

@@ -1,6 +1,6 @@
 # Abba Loving Arms
 
-Website for Abba Loving Arms, one-on-one companionship for seniors in Mississauga and Georgetown, Ontario.
+Website for Abba Loving Arms, one-on-one companionship for seniors in Milton, Brampton, Mississauga and Georgetown, Ontario.
 
 ## Making a change
 

@@ -24,7 +24,7 @@ export const page = (raw) => {
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` : '';
   const ld = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: s.wm, description: s.meta.desc,
-    founder: { '@type': 'Person', name: 'Magdalena Delgado' }, areaServed: ['Mississauga, Ontario', 'Georgetown, Ontario'],
+    founder: { '@type': 'Person', name: 'Magdalena Delgado' }, areaServed: s.areas.map(a => `${a}, Ontario`),
     address: { '@type': 'PostalAddress', streetAddress: 'Marshall Dr', addressLocality: 'Brampton', addressRegion: 'ON', postalCode: 'L6V 3C8', addressCountry: 'CA' },
     ...(c.phone && { telephone: c.phone }), ...(c.email && { email: c.email }), ...(s.siteUrl && { url: s.siteUrl }),
   };
@@ -218,6 +218,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   </div>
   <div class="place-c" data-reveal>
     <h2>${s.place.h}</h2>
+    <p class="towns">${s.areaList}</p>
     <address>Marshall Dr<br>Brampton, ON L6V 3C8<br>Canada</address>
     <p>${s.place.p}</p>
     <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=${mapQ}" target="_blank" rel="noopener">Get directions</a>
@@ -230,7 +231,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="${attr(s.wm)}, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
   <p class="foot-line">${s.tagline}</p>
   <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#checklist">Checklist</a><a href="#contact">Contact</a></div>
-  <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. Mississauga and Georgetown, Ontario.</p>
+  <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. <span>${s.areaList}, Ontario.</span></p>
 </div></footer>
 
 <a class="stick btn" id="stick" href="${tel || '#contact'}">${tel ? s.ctaCall : s.cta}</a>

@@ -1,7 +1,13 @@
 // site.config.mjs: every word, colour and contact detail on the Abba Loving Arms site.
 // Edit here, then run ./build.sh. Copy changes never need anything else.
 
+// ---- SERVICE AREAS: edit this one list and every mention on the site follows. ----
+const areas = ['Milton', 'Brampton', 'Mississauga', 'Georgetown'];
+const list = and => areas.slice(0, -1).join(', ') + ` ${and} ` + areas.at(-1);
+
 export default {
+  areas,
+  areaList: list('and'),
   slug: 'abba-loving-arms',
   wm: 'Abba Loving Arms',
   // Magdalena's tagline, word for word. Shows after her story and under the logo in the footer.
@@ -24,8 +30,8 @@ export default {
   sans: "'Jost','Century Gothic',sans-serif",
 
   meta: {
-    title: 'Abba Loving Arms | Companionship for Seniors in Mississauga & Georgetown, Ontario',
-    desc: 'When you can\'t be there, Magdalena is. One-on-one companionship for your mom or dad in Mississauga and Georgetown, at home or in their care residence. The same warm face every visit.',
+    title: `Abba Loving Arms | Companionship for Seniors in ${list('&')}`,
+    desc: `When you can't be there, Magdalena is. One-on-one companionship for your mom or dad in ${list('and')}, Ontario, at home or in their care residence. The same warm face every visit.`,
   },
 
   nav: [['Magdalena', '#magdalena'], ['Visits', '#visits'], ['How it starts', '#start'], ['Questions', '#questions']],
@@ -39,7 +45,7 @@ export default {
   loader: ['Loved.', 'Valued.', 'Remembered.', 'Never forgotten.'],
 
   hero: {
-    eye: 'Senior companionship in Mississauga &amp; Georgetown',
+    eye: `Senior companionship in <span>${list('&amp;')}</span>`,   // the towns stay together on their own line when it wraps
     h: 'When you can\'t be there, <em>Magdalena is.</em>',
     p: 'One-on-one company for your mom or dad, at home or in their care residence. The same warm face every visit, and no rushing off.',
     second: 'See <i>what </i>a visit<i> looks like</i>',   // small phones drop the <i> parts so both buttons fit side by side
@@ -129,9 +135,9 @@ export default {
     placeholder: true,
     h: 'What families say',
     items: [
-      { q: 'Mom asks what day Magdalena\'s coming before she asks what day I\'m coming. I\'ve decided to be fine with that.', n: 'Client name', r: 'Daughter, Mississauga' },
+      { q: 'Mom asks what day Magdalena\'s coming before she asks what day I\'m coming. I\'ve decided to be fine with that.', n: 'Client name', r: 'Daughter, Brampton' },
       { q: 'Dad sent the last two caregivers home. Magdalena got a second cup of coffee and a story about the navy.', n: 'Client name', r: 'Son, Georgetown' },
-      { q: 'I used to call to check on her. Now I call to hear what they got up to.', n: 'Client name', r: 'Daughter, Mississauga' },
+      { q: 'I used to call to check on her. Now I call to hear what they got up to.', n: 'Client name', r: 'Daughter, Milton' },
     ],
   },
 
@@ -197,8 +203,8 @@ export default {
   },
 
   place: {
-    h: 'Visits in Mississauga and Georgetown',
-    p: 'Magdalena is based in Brampton. Not sure you\'re close enough? Ask. The worst answer is a friendly no.',
+    h: 'Where Magdalena visits',
+    p: 'Not sure you\'re close enough? Ask. The worst answer is a friendly no.',
   },
 
 };
