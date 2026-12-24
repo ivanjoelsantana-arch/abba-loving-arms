@@ -14,10 +14,10 @@
 <link rel="preload" as="script" href="_shared/gsap.min.js?v=47da594c">
 <link rel="preload" as="script" href="_shared/ScrollTrigger.min.js?v=ba1fa78e">
 <link rel="preload" as="script" href="_shared/lenis.min.js?v=e76d5756">
-<link rel="preload" as="script" href="_shared/premium2.js?v=538662a0"><link rel="preload" as="script" href="_shared/embrace.js?v=3628f92a">
+<link rel="preload" as="script" href="_shared/premium2.js?v=538662a0"><link rel="preload" as="script" href="_shared/embrace.js?v=554fd37c">
 <link rel="preload" as="image" href="assets/embrace.webp">
 <link rel="stylesheet" href="_shared/premium2.css?v=0e876e1f">
-<link rel="stylesheet" href="_shared/embrace.css?v=7602f615">
+<link rel="stylesheet" href="_shared/embrace.css?v=a2854807">
 <style>:root{--disp:'Sorts Mill Goudy',Georgia,serif;--sans:'Jost','Century Gothic',sans-serif}</style>
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Abba Loving Arms","description":"When you can’t be there, Magdalena is. One-on-one companionship for your mom or dad in Milton, Brampton, Mississauga and Georgetown, Ontario, at home or in their care residence. The same warm face every visit.","founder":{"@type":"Person","name":"Magdalena Delgado"},"areaServed":["Milton, Ontario","Brampton, Ontario","Mississauga, Ontario","Georgetown, Ontario"],"address":{"@type":"PostalAddress","streetAddress":"Marshall Dr","addressLocality":"Brampton","addressRegion":"ON","postalCode":"L6V 3C8","addressCountry":"CA"},"telephone":"(365) 356-2527","url":"https://abba-loving-arms.vercel.app"}</script>
@@ -40,7 +40,7 @@
 <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
   <div class="menu-p" id="menuP" tabindex="-1" autofocus>
     <div class="menu-t"><svg class="mark light" viewBox="-258 -208 516 536" aria-hidden="true"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/></svg><button class="burger x" id="menuX" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
-    <ul><li style="--i:0"><a href="#others">Why most help doesn’t help</a></li><li style="--i:1"><a href="#magdalena">Magdalena’s story</a></li><li style="--i:2"><a href="#visits">What a visit looks like</a></li><li style="--i:3"><a href="#start">How it starts</a></li><li style="--i:4"><a href="#questions">Your questions answered</a></li><li style="--i:5"><a href="#checklist">A checklist to take with you</a></li><li style="--i:6"><a href="#map">Where to find us</a></li></ul>
+    <ul><li style="--i:0"><a href="#others">Why most help doesn’t help</a></li><li style="--i:1"><a href="#magdalena">Magdalena’s story</a></li><li style="--i:2"><a href="#visits">What a visit looks like</a></li><li style="--i:3"><a href="#start">How it starts</a></li><li style="--i:4"><a href="#families">What families say</a></li><li style="--i:5"><a href="#questions">Your questions answered</a></li><li style="--i:6"><a href="#checklist">A checklist to take with you</a></li><li style="--i:7"><a href="#map">Where to find us</a></li></ul>
     <div class="menu-b"><a class="btn" href="#contact">Talk to Magdalena</a><p>Or call <a class="tel" href="tel:+13653562527">(365) 356-2527</a><span>8:00 AM to 6:00 PM</span></p></div>
   </div>
 </dialog>
@@ -131,12 +131,19 @@
   <div class="warn" data-reveal><h3>There is only one Magdalena.</h3><p>She works from 8:00 AM to 6:00 PM, and she won’t squeeze your mom in between two other people. When her week is full, it’s full.</p><a class="btn" href="#contact" data-magnetic>Talk to Magdalena</a></div>
 </div></section>
 
-<!-- TESTIMONIALS (placeholders until site.config.mjs says otherwise) -->
+<!-- TESTIMONIALS -->
 <section class="words" id="families">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp?v=efe79213" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
-  <h2 data-lines>What families say</h2>
-  <div class="quotes"><figure data-reveal><span class="ph">Placeholder</span><blockquote>Mom asks what day Magdalena’s coming before she asks what day I’m coming. I’ve decided to be fine with that.</blockquote><figcaption><b>Client name</b>Daughter, Brampton</figcaption></figure><figure data-reveal><span class="ph">Placeholder</span><blockquote>Dad sent the last two caregivers home. Magdalena got a second cup of coffee and a story about the navy.</blockquote><figcaption><b>Client name</b>Son, Georgetown</figcaption></figure><figure data-reveal><span class="ph">Placeholder</span><blockquote>I used to call to check on her. Now I call to hear what they got up to.</blockquote><figcaption><b>Client name</b>Daughter, Milton</figcaption></figure></div>
+  <div class="told">
+    <div class="pull"><h2 data-lines>What families say</h2><figure data-reveal><blockquote>She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.</blockquote><figcaption><b>Dwight Egerter</b>On Magdalena’s time with his father</figcaption></figure><figure data-reveal><blockquote>Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.</blockquote><figcaption>After about six years with his parents</figcaption></figure></div>
+    <div class="sheet note" id="letter" data-reveal><article class="letter" aria-label="Dwight’s letter">
+      <p class="letter-k">Dwight’s letter</p>
+      <p>I am pleased to wholeheartedly recommend Magdalena Delgado, who has served as a dedicated caregiver and companion to our parents for approximately six years.</p>
+      <div class="rest" id="letterRest"><div><p>Early on, Magdalena demonstrated exceptional patience and skill when other personal support workers struggled to connect with our mother. Magdalena embraced the challenge with grace, building a genuine bond with our mom and providing steadfast companionship until her passing in October 2026.</p><p>Today, Magdalena continues to care for our father. She is warm, proactive, encouraging and deeply engaging, regularly organizing stimulating activities to ensure he stays active and entertained. She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.</p><p>Magdalena is reliable, hardworking, and resilient under pressure. She worked through COVID-19 and flu outbreaks without hesitation and provided bedside support during our parents’ hospital stays. Notably, while our father was recovering from pneumonia, Magdalena used gentle physical activities—like tossing a beach ball—to help clear his lungs and significantly accelerate a recovery we once feared was unlikely.</p><p>Magdalena has been an invaluable blessing to our family, greatly enriching our parents’ quality of life. Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.</p><p class="close">Sincerely,</p><p class="sign">Dwight Egerter</p></div></div>
+      <button type="button" class="link" id="letterBtn" aria-expanded="false" aria-controls="letterRest" data-less="Close the letter">Read the whole letter</button>
+    </article></div>
+  </div>
 </div></section>
 
 <!-- OBJECTIONS -->
@@ -220,7 +227,7 @@
     s.onload=ok;s.onerror=function(){if(n<max)setTimeout(function(){load(src,ok,no,max,n+1);},400*(n+1));else no();};document.body.appendChild(s);
   }
   function plain(){if(r.dataset.hero)return;r.classList.remove('js','loading','lit-up');r.classList.add('plain');}
-  function hero(){load("_shared/embrace.js?v=3628f92a",function(){},plain,3);}
+  function hero(){load("_shared/embrace.js?v=554fd37c",function(){},plain,3);}
   function begin(){if(begun)return;begun=true;load("_shared/premium2.js?v=538662a0",hero,hero,2);}
   function need(){var over=false;waiting++;return function(){if(over)return;over=true;if(!--waiting)begin();};}
   var got=need();

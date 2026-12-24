@@ -251,7 +251,20 @@ cite{display:block;margin-top:18px;font-style:normal;font-weight:500;font-size:1
 .quotes figure:first-child blockquote{font-size:clamp(28px,2.7vw,42px);line-height:1.2}
 .quotes figcaption{margin-top:22px;font-size:17px;color:var(--soft)}
 .quotes figcaption b{display:block;font-weight:500;color:var(--ink)}
-.ph{display:inline-block;margin-bottom:16px;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--gold-dk);box-shadow:inset 0 0 0 1px currentColor}
+.told{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(48px,6.4vw,108px);align-items:center}
+.pull h2{margin-bottom:clamp(44px,5vw,76px)}
+.pull figure+figure{margin-top:clamp(40px,4.4vw,68px)}
+.pull figure{padding-top:26px;border-top:2px solid var(--gold)}
+.pull blockquote{font:400 clamp(24px,2vw,31px)/1.3 var(--disp);text-wrap:pretty}
+.pull h2+figure blockquote{font-size:clamp(29px,3vw,46px);line-height:1.18}
+.pull figcaption{margin-top:22px;font-size:17px;color:var(--lav)}
+.pull figcaption b{display:block;font-weight:500;color:var(--gold-lt)}
+.letter{position:relative;padding:clamp(26px,3.4vw,54px);border-radius:14px;background:var(--paper);color:var(--ink);font:400 clamp(19px,1.35vw,21px)/1.55 var(--disp);box-shadow:0 0 0 1px oklch(.83 .09 84 / .6),0 20px 50px -20px oklch(.1 .04 301 / .6)}
+.letter p+p,.rest p:first-child{margin-top:1em}
+.letter .letter-k{font:500 17px/1.4 var(--sans);color:var(--gold-dk)}
+.letter .close{margin-top:1.4em}
+.letter .sign{margin-top:.1em;font:italic 400 clamp(30px,2.4vw,38px)/1.2 var(--disp);color:var(--purple)}
+.letter .link{display:none;margin-top:18px;border:0;color:var(--purple);font-family:var(--sans);font-size:18px;cursor:pointer}
 
 /* ---------- questions ---------- */
 .faq{padding:0 0 var(--sec)}
@@ -406,7 +419,6 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
 .words .bg::after{content:"";position:absolute;inset:0;background:oklch(.2 .08 302 / .42)}
 .words .quotes blockquote{color:var(--mist)}
 .words .quotes figcaption{color:var(--lav)}.words .quotes figcaption b{color:var(--gold-lt)}
-.words .ph{color:var(--gold-lt)}
 
 .faq{padding-top:var(--sec);background:linear-gradient(180deg,var(--mist),oklch(.945 .026 306) 40%,oklch(.95 .026 326) 75%,oklch(.955 .024 84))}
 .faq .silk{top:0;height:100%;opacity:.8}
@@ -416,6 +428,7 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
 .check .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(46% 60% at 72% 48%,oklch(.692 .108 79.9 / .2),transparent 74%)}
 .sheet{position:relative}
 .sheet::before{content:"";position:absolute;inset:0;border-radius:14px;background:oklch(.86 .045 306);transform:rotate(2.2deg) translate(8px,6px);box-shadow:0 40px 80px -10px oklch(.1 .04 301 / .8)}
+.note::before{transform:rotate(1.2deg) translate(8px,6px)}  /* taller than the checklist, so it leans less */
 .paper{position:relative;box-shadow:0 0 0 1px oklch(.83 .09 84 / .6),0 20px 50px -20px oklch(.1 .04 301 / .6)}
 
 .contact{background:radial-gradient(70% 70% at 76% 44%,oklch(.42 .15 305),transparent 72%),radial-gradient(50% 55% at 0% 38%,oklch(.38 .13 330 / .55),transparent 75%),var(--purple)}
@@ -465,7 +478,7 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .steps ol{grid-template-columns:minmax(0,1fr);padding:0;gap:0;border-left:2px solid var(--gold)}
   .steps li{padding:0 0 44px 28px}.steps li:last-child{padding-bottom:4px}
   .warn .btn{justify-self:start}
-  .quotes{grid-template-columns:minmax(0,1fr)}
+  .quotes,.told{grid-template-columns:minmax(0,1fr)}
   .quotes figure:nth-child(n){margin-top:0}
   .ans p{padding-right:0}
   .place{height:auto;min-height:0;display:flex;flex-direction:column}
@@ -481,7 +494,7 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .start .rib{left:-60%;width:260%;height:420px;top:-130px;opacity:.6;mask-image:none}
   .warn{background-size:auto 150%}
   .contact .rel{left:-70%;top:auto;bottom:-8%;width:240%;mask-image:none}
-  .sheet::before{transform:rotate(1.2deg) translate(4px,4px)}
+  .sheet::before{transform:rotate(1.2deg) translate(4px,4px)}.note::before{transform:rotate(.7deg) translate(4px,4px)}
   .stick{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;box-shadow:0 10px 34px oklch(.185 .068 303 / .38);transform:translateY(160%);opacity:0;visibility:hidden;transition:transform .6s var(--out),opacity .3s,visibility .3s}  /* faded too: phones show what sits behind their bottom bar */
   .stick.show{transform:none;opacity:1;visibility:visible}
 }
@@ -515,6 +528,13 @@ footer{background:var(--night);color:var(--lav);min-height:640px;padding:clamp(8
   .warn{margin-top:44px}
   .fg+.fg{margin-top:46px}
   footer{min-height:0;padding:52px 0 72px}
+}
+@media(max-width:600px){  /* phones: the letter opens on a tap */
+  .js .letter .link{display:inline-block}
+  .js .rest{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--out),visibility .55s}
+  .js .rest>div{overflow:hidden}
+  .js .note.open .rest{grid-template-rows:1fr;visibility:visible}
+  .note::before{transform:rotate(1.4deg) translate(4px,4px);transition:transform .55s var(--out)}.note.open::before{transform:rotate(.25deg) translate(4px,5px)}
 }
 @media(max-width:600px){nav .btn-sm{display:none}}  /* the opening's own button and the Call Magdalena bar cover this on phones */
 @media(max-width:480px){.menu-p{box-shadow:none}.brand span{font-size:20px}.brand .mark{width:38px;height:40px}nav{gap:10px;padding-block:14px}.btn-sm{padding:0 17px;font-size:16px;min-height:44px}}

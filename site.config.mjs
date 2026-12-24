@@ -35,7 +35,7 @@ export default {
   },
 
   nav: [['Magdalena', '#magdalena'], ['Visits', '#visits'], ['How it starts', '#start'], ['Questions', '#questions']],
-  // the slide-out menu. "What families say" joins by itself once the testimonials are real (words.placeholder: false)
+  // the slide-out menu
   menu: [['Why most help doesn\'t help', '#others'], ['Magdalena\'s story', '#magdalena'], ['What a visit looks like', '#visits'],
     ['How it starts', '#start'], ['What families say', '#families'], ['Your questions answered', '#questions'],
     ['A checklist to take with you', '#checklist'], ['Where to find us', '#map']],
@@ -130,15 +130,27 @@ export default {
     warnP: 'She works from 8:00 AM to 6:00 PM, and she won\'t squeeze your mom in between two other people. When her week is full, it\'s full.',
   },
 
-  // ---- PLACEHOLDER testimonials. Replace with real ones, then set placeholder: false. ----
+  // ---- testimonials. The letter is word for word as the family wrote it; please don't tidy it.
+  // Short quotes from other families can go in `items`: { q: 'their words', n: 'Name', r: 'Daughter, Milton' }
   words: {
-    placeholder: true,
     h: 'What families say',
-    items: [
-      { q: 'Mom asks what day Magdalena\'s coming before she asks what day I\'m coming. I\'ve decided to be fine with that.', n: 'Client name', r: 'Daughter, Brampton' },
-      { q: 'Dad sent the last two caregivers home. Magdalena got a second cup of coffee and a story about the navy.', n: 'Client name', r: 'Son, Georgetown' },
-      { q: 'I used to call to check on her. Now I call to hear what they got up to.', n: 'Client name', r: 'Daughter, Milton' },
+    pull: [
+      { q: 'She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.', n: 'Dwight Egerter', r: 'On Magdalena\'s time with his father' },
+      { q: 'Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.', r: 'After about six years with his parents' },
     ],
+    letter: {
+      k: 'Dwight\'s letter',
+      p: [
+        'I am pleased to wholeheartedly recommend Magdalena Delgado, who has served as a dedicated caregiver and companion to our parents for approximately six years.',
+        'Early on, Magdalena demonstrated exceptional patience and skill when other personal support workers struggled to connect with our mother. Magdalena embraced the challenge with grace, building a genuine bond with our mom and providing steadfast companionship until her passing in October 2026.',
+        'Today, Magdalena continues to care for our father. She is warm, proactive, encouraging and deeply engaging, regularly organizing stimulating activities to ensure he stays active and entertained. She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.',
+        'Magdalena is reliable, hardworking, and resilient under pressure. She worked through COVID-19 and flu outbreaks without hesitation and provided bedside support during our parents\' hospital stays. Notably, while our father was recovering from pneumonia, Magdalena used gentle physical activities—like tossing a beach ball—to help clear his lungs and significantly accelerate a recovery we once feared was unlikely.',
+        'Magdalena has been an invaluable blessing to our family, greatly enriching our parents\' quality of life. Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.',
+      ],
+      close: 'Sincerely,', sign: 'Dwight Egerter',
+      more: 'Read the whole letter', less: 'Close the letter',   // phones only
+    },
+    items: [],
   },
 
   faq: {

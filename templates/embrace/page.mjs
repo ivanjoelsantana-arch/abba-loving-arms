@@ -71,7 +71,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
   <div class="menu-p" id="menuP" tabindex="-1" autofocus>
     <div class="menu-t">${mark('light')}<button class="burger x" id="menuX" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Close</button></div>
-    <ul>${s.menu.filter(([, h]) => h !== '#families' || !s.words.placeholder).map(([t, h], i) => `<li style="--i:${i}"><a href="${h}">${t}</a></li>`).join('')}</ul>
+    <ul>${s.menu.map(([t, h], i) => `<li style="--i:${i}"><a href="${h}">${t}</a></li>`).join('')}</ul>
     <div class="menu-b"><a class="btn" href="#contact">${s.cta}</a>${tel ? `<p>Or call <a class="tel" href="${tel}">${c.phone}</a><span>${c.hours}</span></p>` : ''}</div>
   </div>
 </dialog>
@@ -157,12 +157,20 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <div class="warn" data-reveal><h3>${s.start.warnH}</h3><p>${s.start.warnP}</p><a class="btn" href="#contact" data-magnetic>${s.cta}</a></div>
 </div></section>
 
-<!-- TESTIMONIALS (placeholders until site.config.mjs says otherwise) -->
+<!-- TESTIMONIALS -->
 <section class="words" id="families">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
-  <h2 data-lines>${s.words.h}</h2>
-  <div class="quotes">${s.words.items.map(t => `<figure data-reveal>${s.words.placeholder ? '<span class="ph">Placeholder</span>' : ''}<blockquote>${t.q}</blockquote><figcaption><b>${t.n}</b>${t.r}</figcaption></figure>`).join('')}</div>
+  <div class="told">
+    <div class="pull"><h2 data-lines>${s.words.h}</h2>${s.words.pull.map(t => `<figure data-reveal><blockquote>${t.q}</blockquote><figcaption>${t.n ? `<b>${t.n}</b>` : ''}${t.r}</figcaption></figure>`).join('')}</div>
+    <div class="sheet note" id="letter" data-reveal><article class="letter" aria-label="${attr(s.words.letter.k)}">
+      <p class="letter-k">${s.words.letter.k}</p>
+      <p>${s.words.letter.p[0]}</p>
+      <div class="rest" id="letterRest"><div>${s.words.letter.p.slice(1).map(p => `<p>${p}</p>`).join('')}<p class="close">${s.words.letter.close}</p><p class="sign">${s.words.letter.sign}</p></div></div>
+      <button type="button" class="link" id="letterBtn" aria-expanded="false" aria-controls="letterRest" data-less="${attr(s.words.letter.less)}">${s.words.letter.more}</button>
+    </article></div>
+  </div>${s.words.items.length ? `
+  <div class="quotes">${s.words.items.map(t => `<figure data-reveal><blockquote>${t.q}</blockquote><figcaption><b>${t.n}</b>${t.r}</figcaption></figure>`).join('')}</div>` : ''}
 </div></section>
 
 <!-- OBJECTIONS -->

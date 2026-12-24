@@ -321,6 +321,14 @@
     history.replaceState(null,'',id==='#top'?location.pathname:id);
   }));
 
+  /* ================= the family's letter: opens on a tap on phones ================= */
+  const letter=$('#letter'), letterBtn=$('#letterBtn'), letterMore=letterBtn.textContent;
+  letterBtn.addEventListener('click',()=>{
+    const open=letter.classList.toggle('open'); letterBtn.setAttribute('aria-expanded',open); letterBtn.textContent=open?letterBtn.dataset.less:letterMore;
+    if(!open&&letter.getBoundingClientRect().top<0) lenis?lenis.scrollTo(letter,{offset:-100,duration:.7}):letter.scrollIntoView({block:'start'});
+    setTimeout(()=>ST&&ST.refresh(),600);
+  });
+
   /* ================= questions ================= */
   $$('.qa button').forEach(b=>b.addEventListener('click',()=>{
     const open=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',open); b.closest('.qa').classList.toggle('open',open);
