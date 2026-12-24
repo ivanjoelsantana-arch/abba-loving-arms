@@ -34,7 +34,8 @@ export default {
     desc: `When you can't be there, Magdalena is. One-on-one companionship for your mom or dad in ${list('and')}, Ontario, at home or in their care residence. The same warm face every visit.`,
   },
 
-  nav: [['Magdalena', '#magdalena'], ['Visits', '#visits'], ['How it starts', '#start'], ['Questions', '#questions']],
+  nav: [['Magdalena', '#magdalena'], ['Visits', '#visits'], ['How it starts', '#start'], ['Testimonials', '#families'],
+    ['Questions', '#questions'], ['Checklist', '#checklist'], ['Areas', '#map']],   // the bar on computers, in page order. Windows under 1240px show the first five
   // the slide-out menu
   menu: [['Why most help doesn\'t help', '#others'], ['Magdalena\'s story', '#magdalena'], ['What a visit looks like', '#visits'],
     ['How it starts', '#start'], ['What families say', '#families'], ['Your questions answered', '#questions'],

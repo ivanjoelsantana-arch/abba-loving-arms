@@ -239,7 +239,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 <footer><div class="wrap foot">
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="${attr(s.wm)}, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
   <p class="foot-line">${s.tagline}</p>
-  <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#checklist">Checklist</a><a href="#contact">Contact</a></div>
+  <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#contact">Contact</a></div>
   <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. <span>${s.areaList}, Ontario.</span></p>
 </div></footer>
 
