@@ -22,7 +22,7 @@ export default {
     hours: '8:00 AM to 6:00 PM',
     address: 'Marshall Dr, Brampton, ON L6V 3C8, Canada',
   },
-  siteUrl: 'https://abba-loving-arms.vercel.app',                     // e.g. 'https://abbalovingarms.ca' (used for link previews)
+  siteUrl: 'https://abbalovingarms.com',                             // the site's main address: used for Google, link previews and the canonical tag
 
   // ---- design: brand purple and gold, sampled from the logo ----
   // the font files live in templates/embrace/vendor/fonts and are named in embrace.css

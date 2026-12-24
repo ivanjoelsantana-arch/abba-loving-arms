@@ -40,7 +40,8 @@ export const page = (raw) => {
 <meta name="description" content="${attr(s.meta.desc)}">
 <meta name="theme-color" content="#1b0a2e">
 <meta property="og:type" content="website"><meta property="og:title" content="${attr(s.meta.title)}">
-<meta property="og:description" content="${attr(s.meta.desc)}"><meta property="og:image" content="${s.siteUrl ? s.siteUrl + '/' : ''}assets/share.jpg">
+${s.siteUrl ? `<link rel="canonical" href="${s.siteUrl}/"><meta property="og:url" content="${s.siteUrl}/">
+` : ''}<meta property="og:description" content="${attr(s.meta.desc)}"><meta property="og:image" content="${s.siteUrl ? s.siteUrl + '/' : ''}assets/share.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <script>document.documentElement.classList.add('js','loading')</script>
 ${['jost-v20', 'goudy-v16', 'goudy-italic-v16'].map(f => `<link rel="preload" as="font" type="font/woff2" crossorigin href="_shared/fonts/${f}-latin.woff2">`).join('\n')}
