@@ -322,11 +322,10 @@ html:not(.js) .ans{grid-template-rows:1fr;visibility:visible}
 /* ---------- map ---------- */
 .place{position:relative;background:var(--night);color:var(--mist);height:min(82vh,760px);min-height:560px;overflow:hidden}
 .map{position:absolute;inset:0}
-.map iframe{position:absolute;inset:-70px 0 0;width:100%;height:calc(100% + 70px);border:0;filter:grayscale(1) invert(1) brightness(.92) contrast(.92);clip-path:inset(72px 0 0)}
+.map iframe{position:absolute;inset:-70px 0 0;width:100%;height:calc(100% + 70px);border:0;filter:grayscale(1) invert(1) sepia(.36) saturate(8) hue-rotate(214deg);clip-path:inset(72px 0 0)}
 .tint,.fade,.pin-h{position:absolute;inset:0;pointer-events:none}
 .tint,.fade{top:-3px}  /* past the edge, so no sliver of map shows at the join */
-.tint{background:oklch(.42 .16 303);mix-blend-mode:color}
-.tint::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,oklch(.45 .15 303),oklch(.6 .13 292));mix-blend-mode:soft-light}
+.tint{background:oklch(.5 .29 290 / .28)}  /* see-through on purpose: older iPads can't blend over an embedded map, and a blended layer turns solid and hides it */
 .fade{background:linear-gradient(180deg,oklch(.1835 .068 301 / 1) 0px,oklch(.1835 .068 301 / 0.957) 37.5px,oklch(.1835 .068 301 / 0.844) 75px,oklch(.1835 .068 301 / 0.684) 112.5px,oklch(.1835 .068 301 / 0.5) 150px,oklch(.1835 .068 301 / 0.316) 187.5px,oklch(.1835 .068 301 / 0.156) 225px,oklch(.1835 .068 301 / 0.043) 262.5px,oklch(.1835 .068 301 / 0) 300px),linear-gradient(90deg,var(--night) 4%,oklch(.185 .068 303 / .86) 26%,transparent 52%),linear-gradient(0deg,oklch(.1835 .068 301 / .45),transparent 24%)}
 .pin-h{inset:auto;left:50%;top:calc(50% - 35px);width:0;height:0;transition:opacity .5s}  /* the map sits 70px high, so its centre is 35px above ours */
 .pin-h svg{position:absolute;left:-60px;top:-150px;width:120px;height:154px;overflow:visible;filter:drop-shadow(0 12px 18px oklch(.1 .05 303 / .65))}
