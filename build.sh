@@ -6,7 +6,7 @@ slug=$(node -e "import('./site.config.mjs').then(m=>process.stdout.write(m.defau
 style=$(node -e "import('./site.config.mjs').then(m=>process.stdout.write(m.default.style||'B'))")
 if [ "$style" = "H" ]; then
   # Style H (The Embrace): real photos, no rendered video
-  node templates/embrace/photos.mjs && node templates/embrace/backdrops.mjs && node stamp.mjs && echo "BUILD DONE (H) -> dist/$slug/"
+  node templates/embrace/photos.mjs && node templates/embrace/backdrops.mjs && node templates/embrace/linkcard.mjs && node stamp.mjs && echo "BUILD DONE (H) -> dist/$slug/"
   exit $?
 fi
 A="dist/$slug/assets"; W="work/$slug"

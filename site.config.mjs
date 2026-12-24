@@ -32,6 +32,9 @@ export default {
   meta: {
     title: `Abba Loving Arms | Companionship for Seniors in ${list('&')}`,
     desc: `When you can't be there, Magdalena is. One-on-one companionship for your mom or dad in ${list('and')}, Ontario, at home or in their care residence. The same warm face every visit.`,
+    // shown under the picture when someone sends the link in a text or on WhatsApp; kept short so it fits on two lines
+    linkTitle: 'Abba Loving Arms | One-on-One Companionship for Seniors',
+    linkAlt: 'The Abba Loving Arms logo beside Magdalena Delgado smiling with her arm around an older woman',
   },
 
   nav: [['Magdalena', '#magdalena'], ['Visits', '#visits'], ['How it starts', '#start'], ['Testimonials', '#families'],

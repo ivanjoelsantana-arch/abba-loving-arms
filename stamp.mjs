@@ -20,8 +20,8 @@ if (c.style === 'H') {
   for (const f of readdirSync(src)) if (/\.(webp|jpg|svg)$/.test(f)) copyFileSync(`${src}/${f}`, `${out}/assets/${f}`);
   writeFileSync(`${out}/assets/icon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-268 -208 536 536"><path fill="#3B1A5C" d="${mod.logo.purple}"/><path fill="#BF9447" d="${mod.logo.gold}"/></svg>`);
 }
-// version each script, style and backdrop by its content, so browsers never keep an old copy after an edit
+// version each script, style, backdrop and the link picture by its content, so nothing keeps an old copy after an edit
 const file = `${out}/index.html`;
-writeFileSync(file, readFileSync(file, 'utf8').replace(/"(_shared\/[\w.]+|assets\/bg-[\w.-]+)"/g, (_, f) =>
-  `"${f}?v=${createHash('md5').update(readFileSync(`${out}/${f}`)).digest('hex').slice(0, 8)}"`));
+writeFileSync(file, readFileSync(file, 'utf8').replace(/(?<=")([^"]*?)(_shared\/[\w.]+|assets\/(?:bg-[\w.-]+|link-card\.jpg))"/g, (_, base, f) =>
+  `${base}${f}?v=${createHash('md5').update(readFileSync(`${out}/${f}`)).digest('hex').slice(0, 8)}"`));
 console.log(`stamped ${out}/index.html`);

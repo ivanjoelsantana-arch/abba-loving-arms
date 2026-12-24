@@ -28,7 +28,6 @@ for (const [name, p] of Object.entries(PHOTOS)) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${SRC}/${p.file}`, '-frames:v', '1', '-update', '1',
     '-vf', `crop=${w}:${h}:${x}:${y},scale=${p.w}:-2:flags=lanczos,${GRADE}`, tmp]);
   execFileSync('cwebp', ['-quiet', '-q', '84', tmp, '-o', out]);
-  if (name === 'embrace') execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', 'crop=1600:840:0:150,scale=1200:630', '-q:v', '3', `${OUT}/share.jpg`]);
   rmSync(tmp);
   console.log('photo', name);
 }
