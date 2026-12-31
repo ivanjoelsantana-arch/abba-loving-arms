@@ -152,7 +152,8 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 <section class="start" id="start">
   <div class="bg" aria-hidden="true"><img class="rib" src="assets/bg-ribbon.svg" alt="" loading="lazy" decoding="async" data-drift="9,-9"></div>
   <div class="wrap">
-  <header class="sec-h"><h2 data-lines>${s.start.h}</h2><p data-reveal>${s.start.p}</p></header>
+  <div class="start-h"><header class="sec-h"><h2 data-lines>${s.start.h}</h2><p data-reveal>${s.start.p}</p></header>
+  <figure class="judge" data-reveal><img src="assets/judge.webp" alt="${attr(s.start.alt)}" width="800" height="1000" loading="lazy"></figure></div>
   <div class="steps" id="steps">
     <svg class="thread" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 96C120 96 130 26 250 26S420 92 500 92S640 22 760 22S900 74 1000 60"/></svg>
     <ol>${s.start.steps.map(([t, d], i) => `<li data-reveal><span class="n">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
@@ -164,15 +165,15 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 <section class="words" id="families">
   <div class="bg" aria-hidden="true"><img class="silk" src="assets/bg-silk-purple.webp" alt="" loading="lazy" decoding="async" data-drift="-8,8"></div>
   <div class="wrap">
-  <div class="told">
-    <div class="pull"><h2 data-lines>${s.words.h}</h2>${s.words.pull.map(t => `<figure data-reveal><blockquote>${t.q}</blockquote><figcaption>${t.n ? `<b>${t.n}</b>` : ''}${t.r}</figcaption></figure>`).join('')}</div>
-    <div class="sheet note" id="letter" data-reveal><article class="letter" aria-label="${attr(s.words.letter.k)}">
-      <p class="letter-k">${s.words.letter.k}</p>
-      <p>${s.words.letter.p[0]}</p>
-      <div class="rest" id="letterRest"><div>${s.words.letter.p.slice(1).map(p => `<p>${p}</p>`).join('')}<p class="close">${s.words.letter.close}</p><p class="sign">${s.words.letter.sign}</p></div></div>
-      <button type="button" class="link" id="letterBtn" aria-expanded="false" aria-controls="letterRest" data-less="${attr(s.words.letter.less)}">${s.words.letter.more}</button>
+  ${s.words.letters.map((l, i) => `<div class="told${i % 2 ? ' flip' : ''}">
+    <div class="pull">${i ? '' : `<h2 data-lines>${s.words.h}</h2>`}${l.pull.map(t => `<figure data-reveal><blockquote>${t.q}</blockquote><figcaption>${t.n ? `<b>${t.n}</b>` : ''}${t.r}</figcaption></figure>`).join('')}</div>
+    <div class="sheet note" data-reveal><article class="letter" aria-label="${attr(l.k)}">
+      <p class="letter-k">${l.k}</p>
+      <p>${l.p[0]}</p>
+      <div class="rest" id="letter${i + 1}"><div>${l.p.slice(1).map(p => `<p>${p}</p>`).join('')}${l.close ? `<p class="close">${l.close}</p>` : ''}<p class="sign">${l.sign}</p>${l.place ? `<p class="from">${l.place}</p>` : ''}</div></div>
+      <button type="button" class="link" aria-expanded="false" aria-controls="letter${i + 1}" data-less="${attr(s.words.less)}">${s.words.more}</button>
     </article></div>
-  </div>${s.words.items.length ? `
+  </div>`).join('\n  ')}${s.words.items.length ? `
   <div class="quotes">${s.words.items.map(t => `<figure data-reveal><blockquote>${t.q}</blockquote><figcaption><b>${t.n}</b>${t.r}</figcaption></figure>`).join('')}</div>` : ''}
 </div></section>
 

@@ -17,6 +17,8 @@ export const PHOTOS = {
   drawing:   { file: 'PHOTO-2026-07-16-08-22-05.jpg',   crop: [0, 60, 1536, 1900], w: 1200 },
   garden:    { file: 'PHOTO-2026-07-06-13-03-53.jpg',   crop: [578, 267, 1022, 933], w: 1022 },
   flowers:   { file: 'PHOTO-2026-12-23-10-41-32.jpg',   crop: [0, 267, 900, 1049], w: 900 },
+  bingo:     { file: 'PHOTO-2026-12-30 bingo, background softened.jpg', crop: [0, 370, 1060, 1183], w: 1060 },   // the room behind her is softened so nobody else can be recognised
+  judge:     { file: 'PHOTO-2026-12-30 garden.jpg',     crop: [200, 130, 800, 1000], w: 800 },
   couple:    { file: 'PHOTO-2026-12-23-10-41-31 6.jpg', crop: [36, 285, 953, 860], w: 953 },
 };
 

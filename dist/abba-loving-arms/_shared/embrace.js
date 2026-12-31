@@ -321,12 +321,14 @@
     history.replaceState(null,'',id==='#top'?location.pathname:id);
   }));
 
-  /* ================= the family's letter: opens on a tap on phones ================= */
-  const letter=$('#letter'), letterBtn=$('#letterBtn'), letterMore=letterBtn.textContent;
-  letterBtn.addEventListener('click',()=>{
-    const open=letter.classList.toggle('open'); letterBtn.setAttribute('aria-expanded',open); letterBtn.textContent=open?letterBtn.dataset.less:letterMore;
-    if(!open&&letter.getBoundingClientRect().top<0) lenis?lenis.scrollTo(letter,{offset:-100,duration:.7}):letter.scrollIntoView({block:'start'});
-    setTimeout(()=>ST&&ST.refresh(),600);
+  /* ================= the families' letters: each opens on a tap on phones ================= */
+  $$('.note').forEach(note=>{
+    const btn=note.querySelector('.link'), more=btn.textContent;
+    btn.addEventListener('click',()=>{
+      const open=note.classList.toggle('open'); btn.setAttribute('aria-expanded',open); btn.textContent=open?btn.dataset.less:more;
+      if(!open&&note.getBoundingClientRect().top<0) lenis?lenis.scrollTo(note,{offset:-100,duration:.7}):note.scrollIntoView({block:'start'});
+      setTimeout(()=>ST&&ST.refresh(),600);
+    });
   });
 
   /* ================= questions ================= */

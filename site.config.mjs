@@ -103,6 +103,7 @@ export default {
     items: [
       { img: 'company', shape: 'wide', t: 'Company', h: 'Somebody to talk to', p: 'Coffee, photo albums, the story you\'ve heard forty times. Magdalena hasn\'t heard it yet.', alt: 'Magdalena leaning in beside an older woman in a bright turquoise turtleneck' },
       { img: 'party', shape: 'tall', t: 'Special events', h: 'She goes with him to the party', p: 'Birthdays, weddings, anniversaries. Magdalena stays by his side, so you can be a guest and not the caregiver.', alt: 'An older man laughing over a mug of coffee, wearing a birthday ribbon, with a hand on his shoulder' },
+      { img: 'bingo', shape: 'tall', t: 'Social activities', h: 'A seat at the bingo table', p: 'Bingo, music afternoons, the craft table. Magdalena gets your mom there, sits beside her and helps her join in.', alt: 'An older woman with a colourful crocheted blanket in her lap at a bingo table' },
       { img: 'drawing', shape: 'tall', t: 'Cognitive stimulation', h: 'Good work for a busy mind', p: 'Drawing, puzzles, word games, the music of their twenties. It feels like fun because it is.', alt: 'An older woman sketching a portrait beside a window full of flowers and family photos' },
       { img: 'outing', shape: 'tall', t: 'Errands', h: 'Out of the house, properly', p: 'Groceries, the pharmacy, a haircut, some sun. Company there, company back, and no hurrying.', alt: 'Magdalena outdoors in the sun with an older man in a wheelchair' },
       { img: 'garden', shape: 'wide', t: 'Recreation', h: 'Something to look forward to', p: 'Crafts on the patio, cards, a walk around the garden, a dance in the living room.', alt: 'An older woman in a wide sun hat working on a craft in the garden, with Magdalena\'s hand helping' },
@@ -125,6 +126,7 @@ export default {
   start: {
     h: 'Let Mom <em>be the judge.</em>',
     p: 'You don\'t have to be sold on Magdalena. Your mom does. So here is how it works.',
+    alt: 'An older woman in a wide sun hat, sitting in the garden with a teddy bear in her arms and looking straight at you',
     steps: [
       ['Call', 'Ten minutes on the phone. Tell Magdalena about your mom: what she used to love, what she has stopped doing, what still makes her laugh.'],
       ['Meet', 'Magdalena comes by to say hello while you\'re there. Tea, a chat, no paperwork on the kitchen table.'],
@@ -134,26 +136,45 @@ export default {
     warnP: 'She works from 8:00 AM to 6:00 PM, and she won\'t squeeze your mom in between two other people. When her week is full, it\'s full.',
   },
 
-  // ---- testimonials. The letter is word for word as the family wrote it; please don't tidy it.
-  // Short quotes from other families can go in `items`: { q: 'their words', n: 'Name', r: 'Daughter, Milton' }
+  // ---- testimonials. Every letter is word for word as the family wrote it; please don't tidy them.
+  // To add a family, copy one { ... } block below. `pull` is the one or two lines shown large beside their letter.
+  // Short quotes can go in `items` instead: { q: 'their words', n: 'Name', r: 'Daughter, Milton' }
   words: {
     h: 'What families say',
-    pull: [
-      { q: 'She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.', n: 'Dwight Egerter', r: 'On Magdalena\'s time with his father' },
-      { q: 'Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.', r: 'After about six years with his parents' },
+    more: 'Read the whole letter', less: 'Close the letter',   // phones only
+    letters: [
+      {
+        k: 'Dwight\'s letter',
+        pull: [
+          { q: 'She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.', n: 'Dwight Egerter', r: 'On Magdalena\'s time with his father' },
+          { q: 'Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.', r: 'After about six years with his parents' },
+        ],
+        p: [
+          'I am pleased to wholeheartedly recommend Magdalena Delgado, who has served as a dedicated caregiver and companion to our parents for approximately six years.',
+          'Early on, Magdalena demonstrated exceptional patience and skill when other personal support workers struggled to connect with our mother. Magdalena embraced the challenge with grace, building a genuine bond with our mom and providing steadfast companionship until her passing in October 2026.',
+          'Today, Magdalena continues to care for our father. She is warm, proactive, encouraging and deeply engaging, regularly organizing stimulating activities to ensure he stays active and entertained. She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.',
+          'Magdalena is reliable, hardworking, and resilient under pressure. She worked through COVID-19 and flu outbreaks without hesitation and provided bedside support during our parents\' hospital stays. Notably, while our father was recovering from pneumonia, Magdalena used gentle physical activities—like tossing a beach ball—to help clear his lungs and significantly accelerate a recovery we once feared was unlikely.',
+          'Magdalena has been an invaluable blessing to our family, greatly enriching our parents\' quality of life. Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.',
+        ],
+        close: 'Sincerely,', sign: 'Dwight Egerter',
+      },
+      {
+        k: 'Darren and Kendra\'s letter',
+        pull: [
+          { q: 'She takes the time to ensure our Mom is beautifully groomed and totally engaged in social activities.', n: 'Darren &amp; Kendra', r: 'Mississauga, Ontario' },
+          { q: 'She visits at least twice a week, takes her for walks and sends us progress reports each time she does.', r: 'On Magdalena\'s visits with their mom' },
+        ],
+        p: [
+          'When my sister and I first met Magdalena she was a full time PSW at The Credit River Retirement Home where our Mother was a resident on the assisted living floor.',
+          'She was easily one of our favourites due to her bright and cheery disposition and the extra attention she always paid to our Mom.',
+          'When she left to become an independent contractor and our Mom\'s Alzheimer\'s progressed to the point where we required extra dedicated daily care, we jumped at the chance to hire her independent of the care already provided to her at the new long term care facility that we move her to.',
+          'Magdalena is a wonderful person.',
+          'She takes the time to ensure our Mom is beautifully groomed and totally engaged in social activities. She visits at least twice a week, takes her for walks and sends us progress reports each time she does.',
+          'We would not hesitate to recommend her as an enhancement to any personal care services that may already be provided by your caregivers.',
+        ],
+        sign: 'Darren &amp; Kendra', place: 'Mississauga, Ontario',
+      },
     ],
-    letter: {
-      k: 'Dwight\'s letter',
-      p: [
-        'I am pleased to wholeheartedly recommend Magdalena Delgado, who has served as a dedicated caregiver and companion to our parents for approximately six years.',
-        'Early on, Magdalena demonstrated exceptional patience and skill when other personal support workers struggled to connect with our mother. Magdalena embraced the challenge with grace, building a genuine bond with our mom and providing steadfast companionship until her passing in October 2026.',
-        'Today, Magdalena continues to care for our father. She is warm, proactive, encouraging and deeply engaging, regularly organizing stimulating activities to ensure he stays active and entertained. She possesses a remarkable gift for drawing him out of his shell, consistently bringing out his laughter and conversation.',
-        'Magdalena is reliable, hardworking, and resilient under pressure. She worked through COVID-19 and flu outbreaks without hesitation and provided bedside support during our parents\' hospital stays. Notably, while our father was recovering from pneumonia, Magdalena used gentle physical activities—like tossing a beach ball—to help clear his lungs and significantly accelerate a recovery we once feared was unlikely.',
-        'Magdalena has been an invaluable blessing to our family, greatly enriching our parents\' quality of life. Any family or care facility would be fortunate to have her, as she has earned our complete trust and highest recommendation.',
-      ],
-      close: 'Sincerely,', sign: 'Dwight Egerter',
-      more: 'Read the whole letter', less: 'Close the letter',   // phones only
-    },
     items: [],
   },
 
