@@ -136,7 +136,8 @@ export default {
     warnP: 'She works from 8:00 AM to 6:00 PM, and she won\'t squeeze your mom in between two other people. When her week is full, it\'s full.',
   },
 
-  // ---- testimonials. Every letter is word for word as the family wrote it; please don't tidy them.
+  // ---- testimonials. Dwight's and Darren and Kendra's letters are as the families wrote them; please don't tidy them.
+  // Laurie's came as a text message, so its spelling, punctuation and unclear "her"s were tidied. Nothing was added.
   // To add a family, copy one { ... } block below. `pull` is the one or two lines shown large beside their letter.
   // Short quotes can go in `items` instead: { q: 'their words', n: 'Name', r: 'Daughter, Milton' }
   words: {
@@ -173,6 +174,20 @@ export default {
           'We would not hesitate to recommend her as an enhancement to any personal care services that may already be provided by your caregivers.',
         ],
         sign: 'Darren &amp; Kendra', place: 'Mississauga, Ontario',
+      },
+      {
+        k: 'Laurie\'s letter',
+        pull: [
+          { q: 'When we went away, Magdalena would work extra shifts so we wouldn\'t worry.', n: 'Laurie Egerter', r: 'Dwight\'s sister' },
+          { q: 'Magdalena would take her out for fresh air and get her talking and smiling.', r: 'On Magdalena\'s time with their mom' },
+        ],
+        p: [
+          'Magdalena looked after my mom for years in her facility as a PSW, with warmth and good humour. She would identify gaps and let us know what my mom needed.',
+          'When my mom moved to a higher level of care, she became very blue and frequently suffered from delirium. She so looked forward to Magdalena\'s company and her lively manner.',
+          'Magdalena would take her out for fresh air and get her talking and smiling. She would get my mom to leave her room and attend activities. When we went away, Magdalena would work extra shifts so we wouldn\'t worry.',
+          'My mom was challenging, and they formed a bond. I would highly recommend her.',
+        ],
+        sign: 'Laurie Egerter',
       },
     ],
     items: [],
