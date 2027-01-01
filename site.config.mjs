@@ -167,7 +167,7 @@ export default {
         p: [
           'When my sister and I first met Magdalena she was a full time PSW at The Credit River Retirement Home where our Mother was a resident on the assisted living floor.',
           'She was easily one of our favourites due to her bright and cheery disposition and the extra attention she always paid to our Mom.',
-          'When she left to become an independent contractor and our Mom\'s Alzheimer\'s progressed to the point where we required extra dedicated daily care, we jumped at the chance to hire her independent of the care already provided to her at the new long term care facility that we move her to.',
+          'When she left to become an independent contractor and our Mom\'s Alzheimer\'s progressed to the point where we required extra dedicated daily care, we jumped at the chance to hire her independent of the care already provided to her at the new long term care facility that we moved her to.',
           'Magdalena is a wonderful person.',
           'She takes the time to ensure our Mom is beautifully groomed and totally engaged in social activities. She visits at least twice a week, takes her for walks and sends us progress reports each time she does.',
           'We would not hesitate to recommend her as an enhancement to any personal care services that may already be provided by your caregivers.',
