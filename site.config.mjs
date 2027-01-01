@@ -23,6 +23,7 @@ export default {
     address: 'Marshall Dr, Brampton, ON L6V 3C8, Canada',
   },
   siteUrl: 'https://abbalovingarms.com',                             // the site's main address: used for Google, link previews and the canonical tag
+  credit: { name: 'Valley Digital Co.', url: 'https://valleydigital.co' },  // "Designed by" line at the very bottom
 
   // ---- design: brand purple and gold, sampled from the logo ----
   // the font files live in templates/embrace/vendor/fonts and are named in embrace.css

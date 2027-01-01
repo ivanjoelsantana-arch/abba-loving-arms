@@ -244,6 +244,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <p class="foot-line">${s.tagline}</p>
   <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#contact">Contact</a></div>
   <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. <span>${s.areaList}, Ontario.</span></p>
+  ${s.credit ? `<p class="foot-by">Designed by <a href="${s.credit.url}" target="_blank" rel="noopener">${s.credit.name}</a></p>` : ''}
 </div></footer>
 
 <a class="stick btn" id="stick" href="${tel || '#contact'}">${tel ? s.ctaCall : s.cta}</a>
