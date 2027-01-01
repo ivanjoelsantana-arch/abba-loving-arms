@@ -235,7 +235,7 @@
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="Abba Loving Arms, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
   <p class="foot-line">Where Love, Care &amp; Compassion <em>Embrace Every Life.</em></p>
   <div class="foot-n"><a href="#magdalena">Magdalena</a><a href="#visits">Visits</a><a href="#start">How it starts</a><a href="#families">Testimonials</a><a href="#questions">Questions</a><a href="#checklist">Checklist</a><a href="#map">Areas</a><a href="#contact">Contact</a></div>
-  <p class="foot-c">&copy; 2026 Abba Loving Arms. <span>Milton, Brampton, Mississauga and Georgetown, Ontario.</span></p>
+  <p class="foot-c">&copy; <time id="year">2026</time> Abba Loving Arms. <span>Milton, Brampton, Mississauga and Georgetown, Ontario.</span></p>
   <p class="foot-by">Designed by <a href="https://valleydigital.co" target="_blank" rel="noopener">Valley Digital Co.</a></p>
 </div></footer>
 
@@ -245,6 +245,7 @@
 /* Starts the page. The animation libraries get 4 seconds; after that the page starts without them.
    A script that fails to download is retried, and if the page still can't run, a simple version of it is shown. */
 (function(){
+  var yr=document.getElementById('year');yr.textContent=Math.max(+yr.textContent,new Date().getFullYear());  /* the copyright year follows the calendar, and never goes backwards */
   var r=document.documentElement,begun=false,waiting=0;
   function load(src,ok,no,max,n){
     var s=document.createElement('script');n=n||0;s.src=n?src+(src.indexOf('?')<0?'?':'&')+'r='+n:src;

@@ -243,7 +243,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
   <svg class="foot-logo" viewBox="-258 -208 516 594" role="img" aria-label="${attr(s.wm)}, companionship for seniors"><use href="#lg-purple" class="mk-p"/><use href="#lg-gold" class="mk-g"/><use href="#lg-word" class="mk-p"/><use href="#lg-tag" class="mk-p"/></svg>
   <p class="foot-line">${s.tagline}</p>
   <div class="foot-n">${s.nav.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}<a href="#contact">Contact</a></div>
-  <p class="foot-c">&copy; ${new Date().getFullYear()} ${s.wm}. <span>${s.areaList}, Ontario.</span></p>
+  <p class="foot-c">&copy; <time id="year">${new Date().getFullYear()}</time> ${s.wm}. <span>${s.areaList}, Ontario.</span></p>
   ${s.credit ? `<p class="foot-by">Designed by <a href="${s.credit.url}" target="_blank" rel="noopener">${s.credit.name}</a></p>` : ''}
 </div></footer>
 
@@ -253,6 +253,7 @@ ${libs.flat().map(u => `<link rel="preload" as="script" href="${u}">`).join('\n'
 /* Starts the page. The animation libraries get 4 seconds; after that the page starts without them.
    A script that fails to download is retried, and if the page still can't run, a simple version of it is shown. */
 (function(){
+  var yr=document.getElementById('year');yr.textContent=Math.max(+yr.textContent,new Date().getFullYear());  /* the copyright year follows the calendar, and never goes backwards */
   var r=document.documentElement,begun=false,waiting=0;
   function load(src,ok,no,max,n){
     var s=document.createElement('script');n=n||0;s.src=n?src+(src.indexOf('?')<0?'?':'&')+'r='+n:src;
